@@ -71,7 +71,8 @@ body{text-shadow:0 1px 3px rgba(0,0,0,.85)}
 #app>p.radio{font-style:italic;color:#e9c46a;margin:8px 0;background:rgba(217,164,65,.12);border-left:4px solid #d9a441;border-radius:0 6px 6px 0}
 #stage{border:2px solid #8a6d2f;border-radius:10px;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
 .heat{height:10px;background:#1b2a2a;border-radius:5px;overflow:hidden;margin:6px 0}.heat i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a441,#ff3b1f)}
-#dk{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;background:radial-gradient(circle 120px at var(--x,50%) var(--y,50%),transparent 0,rgba(0,0,0,.95) 100%)}
+#dk{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;background:radial-gradient(circle 190px at var(--x,50%) var(--y,50%),transparent 0,rgba(0,0,0,.8) 100%);animation:flick .9s}
+@keyframes flick{0%{opacity:0}12%{opacity:.9}20%{opacity:.1}34%{opacity:1}44%{opacity:.3}100%{opacity:1}}
 .key{width:100%;padding:18px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
 
 :root{--teal:#2a9d8f;--brass:#d9a441;--alarm:#ff6b2c;--paper:#e9e2cc}
@@ -92,7 +93,7 @@ input:focus{outline:0;box-shadow:0 0 0 3px rgba(42,157,143,.35)}
 #top{background:linear-gradient(#233636,#122020);border:1px solid rgba(217,164,65,.6);border-radius:12px;padding:8px 16px;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
 #clock,.ser{font-family:'JetBrains Mono',ui-monospace,monospace}
 #clock{font-size:40px;border-radius:8px;box-shadow:inset 0 0 14px #000,0 0 18px rgba(255,107,44,.25)}
-.lv{display:grid;grid-template-columns:62px 1fr auto;column-gap:14px;align-items:center;width:100%;margin:10px 0;padding:12px 16px;text-align:left;color:#e9e2cc;background:linear-gradient(rgba(20,42,44,.9),rgba(11,24,26,.9));border:1px solid rgba(42,157,143,.4);border-left:5px solid var(--teal);border-radius:12px;cursor:pointer;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .12s,border-color .15s,box-shadow .15s}
+.lv{animation:rise .45s both;display:grid;grid-template-columns:62px 1fr auto;column-gap:14px;align-items:center;width:100%;margin:10px 0;padding:12px 16px;text-align:left;color:#e9e2cc;background:linear-gradient(rgba(20,42,44,.9),rgba(11,24,26,.9));border:1px solid rgba(42,157,143,.4);border-left:5px solid var(--teal);border-radius:12px;cursor:pointer;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .12s,border-color .15s,box-shadow .15s}
 .lv:hover:not(:disabled){transform:translateX(4px);border-left-color:var(--brass);box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .lv .no{grid-row:1/4;font-size:44px;font-weight:700;color:var(--teal);text-align:center}
 .lv b{font-size:24px;letter-spacing:.06em;text-transform:uppercase}
@@ -102,7 +103,38 @@ input:focus{outline:0;box-shadow:0 0 0 3px rgba(42,157,143,.35)}
 .lv .chips i{font-style:normal;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:#0d1d1f;border:1px solid rgba(42,157,143,.5);font-size:15px;color:var(--teal)}
 .lv.lock{opacity:.45;border-left-color:#3a4a48}.lv.lock .no{color:#4a5a58}
 .lv.mar{border-left-color:var(--alarm)}.lv.mar .no{color:var(--alarm)}
-</style></head><body><div id="flash"></div><div id="dk"></div><div id="vg"></div><div id="app"></div>
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes nudge{50%{opacity:.25}}
+.sw{position:absolute;color:var(--teal);font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.8;pointer-events:none;animation:nudge 2s ease-in-out infinite;text-shadow:0 1px 4px #000}
+.sl{left:12px;top:50%}.sr{right:12px;top:50%}.su{left:50%;bottom:8px;transform:translateX(-50%)}
+.b.on{outline:3px solid var(--teal);filter:brightness(1.15)}
+.hint{font-size:14px;opacity:.9}
+.man .ask{background:rgba(42,157,143,.14);border-left:4px solid #2a9d8f;padding:7px 10px;border-radius:0 6px 6px 0}
+.man .how{background:rgba(217,164,65,.2);border-left:4px solid #d9a441;padding:7px 10px;border-radius:0 6px 6px 0}
+#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:6;pointer-events:none;font:700 40px 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);text-shadow:0 0 24px var(--alarm),0 2px 6px #000;opacity:0;white-space:nowrap}
+#toast.show{animation:toast 2.6s ease-out}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,20px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+.lv.boss{border-left-color:var(--alarm)}.lv.boss .no{color:var(--alarm)}.lv.boss .chips i{font-size:13px;width:auto;padding:0 6px;letter-spacing:1px}
+.bh{font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin:22px 0 4px}
+.mbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card .chips{display:flex;gap:6px;margin:8px 0}
+.card .chips i{font-style:normal;min-width:28px;height:28px;padding:0 5px;display:grid;place-items:center;border-radius:7px;background:#0d1d1f;border:1px solid rgba(42,157,143,.5);font-size:15px;color:var(--teal)}
+.il{font:700 24px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}.st2{color:var(--brass)}
+.up{display:flex;justify-content:space-between;align-items:center;gap:12px}.pips{color:var(--brass);letter-spacing:3px}.max{color:var(--teal);font-weight:700}
+.map{width:100%;border-radius:14px;border:1px solid rgba(42,157,143,.4);box-shadow:0 12px 30px rgba(0,0,0,.4);margin:8px 0;display:block}
+.nd{cursor:pointer}.nd .cc{fill:#17383a;stroke:#2a9d8f;stroke-width:3}.nd .bb{fill:#3a1a14;stroke:#ff6b2c;stroke-width:3}
+.nd.lk .cc,.nd.lk .bb{fill:#1a2526;stroke:#3a4a48}.nd.sel .cc{stroke:#d9a441;stroke-width:5}.nd.sel .bb{stroke:#ffd24a;stroke-width:5}
+.nd .nt{fill:#e9e2cc;font:700 15px 'Barlow Condensed',sans-serif;pointer-events:none;text-shadow:none}.nd .ns{fill:#d9a441;font-size:11px;pointer-events:none;text-shadow:none}
+.nd .pulse{fill:none;stroke:#d9a441;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pls 1.6s ease-out infinite}
+@keyframes pls{from{transform:scale(1);opacity:1}to{transform:scale(2.2);opacity:0}}
+.prof .rkn{font:700 26px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.xpbar{height:8px;background:#0d1d1f;border-radius:6px;overflow:hidden;margin:8px 0 12px}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--brass));transition:width .6s}
+.skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sk{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid rgba(42,157,143,.4);background:#0d1d1f;color:var(--paper);cursor:pointer}
+.sk i{grid-row:1/3;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--a),var(--c) 70%);border:2px solid var(--a)}
+.sk span{font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.04em}.sk small{opacity:.75;font-size:12px}
+.sk.on{outline:3px solid var(--brass)}.sk:disabled{opacity:.4;cursor:default}
+</style></head><body><div id="flash"></div><div id="dk"></div><div id="vg"></div><div id="toast"></div><div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
@@ -163,7 +195,7 @@ function lobby(m){$('app').innerHTML=`<h1>Fitil</h1><p>Biriniz bombayı görür,
 <div class="card">Oda kodu <input id="code" maxlength="4"> <button class="b" onclick="jn()">Katıl</button></div><p>${m||''}</p>
 <div class="card"><button class="b" onclick="test()">Bağlantı testi</button> <small>Bağlanamazsanız ikiniz de çalıştırıp sonucu söyleyin.</small><div id="tst"></div></div>`}
 function hook(c){
- c.on('data',d=>{if(d.menu){S=null;P={};T&&T.reset();pop('');$('app').innerHTML='<h1>Fitil</h1><div class="card">Oda sahibi seviye seçiyor…</div>';return}if(d.s){S=d.s;recv=Date.now();draw()}if(d.a&&host)apply(d.a)});
+ c.on('data',d=>{if(d.menu){S=null;P={};T&&T.reset();pop('');$('app').innerHTML=guestWait();return}if(d.s){S=d.s;recv=Date.now();draw()}if(d.a&&host)apply(d.a)});
  c.on('close',()=>{if(c!==conn)return;$('app').innerHTML='<h1>Bağlantı koptu</h1><button class="b" onclick="location.reload()">Başa dön</button>'})}
 function mk(t){
  const code=Array.from({length:4},()=>pick('ABCDEFGHJKLMNPQRSTUVWXYZ23456789')).join('');
@@ -198,22 +230,22 @@ function jn(){
 
 /* Oyun mantığı (sadece oda sahibinde çalışır) */
 function newRound(i){
- if(i!=null)cur=i;round++;const m=LV[cur].m,R=mkRules(LV[cur].tl);
+ if(i!=null)cur=i;round++;tool=0;MM={r:round,v:{}};const m=LV[cur].wv?LV[cur].wv[0]:LV[cur].m,R=mkRules(LV[cur].tl);
  const col=rnd(3),idx=shuffle([0,1,2,3,4,5]).slice(0,4).sort(),sol=idx.map(i=>R.cols[col][i]),L='ABCDEFGHJKLMNPRSTUXYZ';
- S={R,tk:(()=>{const a=[0,1,2,3].map(()=>LV[cur].pn&&rnd(3)==0?1:0);if(LV[cur].pn&&!a.some(x=>x))a[rnd(4)]=1;return a})(),ph:+(!!LV[cur].nw&&LV[cur].nw.some(k=>!PR.f.includes(k))),wr:shuffle([12,19,27,33,41,58,66,74,85,93]).slice(0,4),uv:LV[cur].tl&&rnd(2)?rnd(4):-1,dk:0,de:0,bk:{o:[0,1,2],n:0},cd:0,bn:0,sl:[],bw:'',hv:0,hr:(LV[cur].hr||0)*MP.h,pp:{lk:(()=>{const a=[rnd(2),rnd(2),rnd(2)];if(!a.some(x=>x))a[rnd(3)]=1;return a})(),vv:[0,0,0,0]},gr:{tt:shuffle([6,7,8,9,10,11,12,13,14,15,16]).slice(0,4),n:0},jk:{t:0,h:0},ky:0,kd:0,hs:0,id:1000+rnd(9000),lv:cur,mods:m,pen:(LV[cur].pen||.25)*MP.p,round,dc:round%2?'h':'g',ser:pick(L)+pick(L)+'-'+(1000+rnd(9000)),
+ S={R,up:Object.assign({},PR.up),fg:PR.up.pn>=3?2:PR.up.pn>=2?1:0,wvs:LV[cur].wv||null,wv:0,tk:(()=>{const a=[0,1,2,3].map(()=>LV[cur].pn&&rnd(3)==0?1:0);if(LV[cur].pn&&!a.some(x=>x))a[rnd(4)]=1;return a})(),ph:+(!!LV[cur].nw&&LV[cur].nw.some(k=>!PR.f.includes(k))),wr:shuffle([12,19,27,33,41,58,66,74,85,93]).slice(0,4),uv:LV[cur].tl&&rnd(2)?rnd(4):-1,dk:0,de:0,bk:{o:[0,1,2],n:0},cd:0,bn:0,sl:[],bw:'',hv:0,hr:(LV[cur].hr||0)*MP.h,pp:{lk:(()=>{const a=[rnd(2),rnd(2),rnd(2)];if(!a.some(x=>x))a[rnd(3)]=1;return a})(),vv:[0,0,0,0]},gr:{tt:shuffle([6,7,8,9,10,11,12,13,14,15,16]).slice(0,4),n:0},jk:{t:0,h:0},ky:0,kd:0,hs:0,id:1000+rnd(9000),lv:cur,mods:m,pen:(LV[cur].pen||.25)*MP.p,round,dc:round%2?'h':'g',ser:pick(L)+pick(L)+'-'+(1000+rnd(9000)),
   w:Array.from({length:4},()=>pick('rbyw')),cut:[0,0,0,0],btn:{c:pick('rbyw'),l:pick(LAB)},
-  k:{show:shuffle(sol),sol:R.kr?sol.slice().reverse():sol,n:0},dl:{sym:rnd(6),v:0},fn:{p:rnd(8)},bat:rnd(5),ind:{n:pick(['KRK','SES','FRK']),on:rnd(2)},lp:Array.from({length:4},()=>rnd(2)),sw:[0,0,0,0],ok:Object.fromEntries([...'wbskdflpg'].map(c=>[c,+!m.includes(c)])),st:0,left:(LV[cur].t+MP.t)*1000,run:1,res:''};
- nextBo=Date.now()+15000+rnd(10000);recv=Date.now();sync()}
+  k:{show:shuffle(sol),sol:R.kr?sol.slice().reverse():sol,n:0},dl:{sym:rnd(6),v:0},fn:{p:rnd(8)},bat:rnd(5),ind:{n:pick(['KRK','SES','FRK']),on:rnd(2)},lp:Array.from({length:4},()=>rnd(2)),sw:[0,0,0,0],ok:Object.fromEntries([...'wbskdflpg'].map(c=>[c,+!m.includes(c)])),st:0,left:(LV[cur].t+MP.t+(PR.up.kr-1)*15)*1000,run:1,res:''};
+ nextBo=Date.now()+25000+rnd(15000);recv=Date.now();sync()}
 function sync(){if(conn&&conn.open)conn.send({s:S});draw()}
 function act(a){host?apply(a):(conn&&conn.open&&conn.send({a}))}
 function apply(a){
  if(!S.run||S.ph&&a.t!='go')return;
  S.left=Math.max(0,left());S.hv=heat();const o0=oks();recv=Date.now();
  const d=+S.ser.slice(-1),bad=()=>{S.sl.push(MN[({sc:'s',dc:'d',vc:'p',gr:'g'})[a.t]||a.t]);S.hv+=20;if(++S.st>=3){S.run=0;S.res='boom';S.bw='h'}};
- if(a.t=='bo'){S.bn++;S.dk=1;S.de=Date.now()+(LV[S.lv].op?20000:4000);S.bk={o:shuffle([0,1,2]),n:0}}
- if(a.t=='br'&&S.dk){if(S.bk.o[S.bk.n]==a.i){if(++S.bk.n==3)S.dk=0}else S.bk.n=0}
- if(a.t=='cl'&&Date.now()-S.cd>1200){S.cd=Date.now();S.hv=Math.max(0,S.hv-8)}
- if(a.t=='go'){S.ph=0;nextBo=Date.now()+15000+rnd(10000);(LV[S.lv].nw||[]).forEach(k=>{if(!PR.f.includes(k))PR.f.push(k)});savePR()}
+ if(a.t=='bo'){nextBo=Infinity;S.bn++;S.dk=1;S.de=Date.now()+(LV[S.lv].op?20000:4000);S.bk={o:shuffle([0,1,2]),n:0}}
+ if(a.t=='br'&&S.dk){if(S.bk.o[S.bk.n]==a.i){if(++S.bk.n==3){S.dk=0;nextBo=Date.now()+30000+rnd(20000)}}else S.bk.n=0}
+ if(a.t=='cl'&&Date.now()-S.cd>1200-200*(S.up.cl-1)){S.cd=Date.now();S.hv=Math.max(0,S.hv-(8+2*(S.up.cl-1)))}
+ if(a.t=='go'){S.ph=0;nextBo=Date.now()+25000+rnd(15000);(LV[S.lv].nw||[]).forEach(k=>{if(!PR.f.includes(k))PR.f.push(k)});savePR()}
  if(a.t=='v'&&!S.ok.p)S.pp.vv[a.i]^=1;
  if(a.t=='vc'&&!S.ok.p)S.pp.vv.every((v,i)=>v==+S.R.pm.some((m,k)=>S.pp.lk[k]&&m.includes(i)))?S.ok.p=1:bad();
  if(a.t=='gr'&&!S.ok.g){const o=grSol(S.gr.tt,d,S.R.gr);if(o[S.gr.n]==a.i){if(++S.gr.n==4)S.ok.g=1}else{S.gr.n=0;bad()}}
@@ -221,7 +253,7 @@ function apply(a){
  if(a.t=='jh'&&!S.jk.h&&S.st>0){S.jk.h=1;S.st--}
  if(a.t=='ky')S.ky=a.v;if(a.t=='kd')S.kd=a.v;
  if(a.t=='ky'||a.t=='kd')S.hs=S.ky&&S.kd&&!S.ok.l?Date.now():0;
- if(a.t=='w'&&!S.cut[a.i]&&!S.ok.w){if(S.tk[a.i]&&!a.pn)bad();else{S.cut[a.i]=1;a.i==wireSol(S.w,d,S.bat,S.ind,S.R.w,S.wr,S.uv)?S.ok.w=1:bad()}}
+ if(a.t=='w'&&!S.cut[a.i]&&!S.ok.w){if(S.tk[a.i]&&!a.pn)bad();else{S.cut[a.i]=1;a.i==wireSol(S.w,d,S.bat,S.ind,S.R.w,S.wr,S.uv)?S.ok.w=1:(a.pn&&S.fg>0?S.fg--:bad())}}
  if(a.t=='b'&&!S.ok.b)a.v==btnSol(S.btn,d,S.bat,S.R.bt)?S.ok.b=1:bad();
  if(a.t=='k'&&!S.ok.k){
   if(S.k.show[a.i]==S.k.sol[S.k.n]){if(++S.k.n==4)S.ok.k=1}else{S.k.n=0;bad()}}
@@ -231,16 +263,18 @@ function apply(a){
  if(a.t=='dc'&&!S.ok.d)S.dl.v==dialSol(S.dl,S.bat,S.R)?S.ok.d=1:bad();
  if(a.t=='f'&&!S.ok.f)a.i==S.R.ft[S.fn.p]?S.ok.f=1:bad();
  if(S.hs&&!S.ok.l&&Date.now()-S.hs>2500){S.ok.l=1;S.hs=0}
- if(S.run&&S.ok.w&&S.ok.b&&S.ok.k&&S.ok.s&&S.ok.d&&S.ok.f&&S.ok.l&&S.ok.p&&S.ok.g){S.run=0;S.res='win';unlock()}
  if(oks()>o0)S.hv=Math.max(0,S.hv-30);
+ if(S.run&&S.ok.w&&S.ok.b&&S.ok.k&&S.ok.s&&S.ok.d&&S.ok.f&&S.ok.l&&S.ok.p&&S.ok.g){
+  if(S.wvs&&S.wv<S.wvs.length-1){S.wv++;S.mods=S.wvs[S.wv];[...S.mods].forEach(c=>S.ok[c]=0);S.left+=40000;S.hv=Math.max(0,S.hv-25);S.hs=0;S.ky=0;S.kd=0}
+  else{S.run=0;S.res='win';unlock()}}
  sync()}
 setInterval(()=>{if(!S)return;const l=left(),c=$('clock');
  if(c){c.textContent=fmt(Math.max(0,l));c.classList.toggle('low',!!S.run&&l<30000)}tickFx(l);if(T&&T.clock&&$('stage'))T.clock(fmt(Math.max(0,l)),l<30000);
  if(host&&S.run&&!S.ph&&l<=0){S.run=0;S.left=0;S.res='boom';S.bw='t';sync()}
  if(host&&S.run&&S.hs&&Date.now()-S.hs>2500)apply({t:'x'});
  if(host&&S.run&&S.hr&&heat()>=100){S.left=Math.max(0,left());S.hv=100;S.run=0;S.res='boom';S.bw='i';sync()}
- if(host&&S.run&&LV[S.lv].bo&&!S.ph&&!S.dk&&Date.now()>nextBo){nextBo=Date.now()+16000+rnd(14000);apply({t:'bo'})}
- if(host&&S.run&&S.dk&&Date.now()>S.de){S.dk=0;sync()}
+ if(host&&S.run&&LV[S.lv].bo&&!S.ph&&!S.dk&&Date.now()>nextBo){apply({t:'bo'})}
+ if(host&&S.run&&S.dk&&Date.now()>S.de){S.dk=0;nextBo=Date.now()+30000+rnd(20000);sync()}
  if(VB&&S){VB.frequency.value=1500-Math.min(heat(),100)*7;VG.gain.value=S.dk?.35:1.6}
  const gl=$('gl');if(gl)gl.style.filter=S&&S.hr&&heat()>55?'saturate(1.4) contrast(1.1) hue-rotate(-8deg)':'';
  const hb=$('hb'),dk=$('dk');if(hb)hb.style.width=Math.min(100,heat())+'%';
@@ -250,9 +284,9 @@ setInterval(()=>{if(!S)return;const l=left(),c=$('clock');
 function draw(){
  fx();
  const def=S.dc==(host?'h':'g');
- let h=`<div id="top"><div>${LV[S.lv].n} · Hata: ${S.st}/3</div><div id="clock">${fmt(Math.max(0,left()))}</div></div>
- ${S.hr?'<div class="heat"><i id="hb"></i></div>':''}<p class="radio">📻 ${LV[S.lv].loc}: ${LV[S.lv].radio}</p><p>${def?'Bomba uzmanısın. Bombayı sen görüyorsun, arkadaşına tarif et.':'Kılavuzdasın. Bombayı göremezsin, arkadaşını kılavuzla yönlendir.'}</p>`;
- if(!S.run)h+=`<div class="card end">${S.res=='win'?'Bomba etkisiz hale getirildi!':'Bomba patladı. '+why()}</div>`+
+ let h=`<div id="top"><div>${LV[S.lv].n}${S.wvs?' · Evre '+(S.wv+1)+'/'+S.wvs.length:''} · Hata: ${S.st}/3</div><div id="clock">${fmt(Math.max(0,left()))}</div></div>
+ ${S.hr?'<div class="heat"><i id="hb"></i></div>':''}<p class="radio">📻 ${LV[S.lv].loc}: ${(LV[S.lv].wr&&LV[S.lv].wr[S.wv])||LV[S.lv].radio}</p><p>${def?'Bomba uzmanısın. Bombayı sen görüyorsun, arkadaşına tarif et.':'Kılavuzdasın. Bombayı göremezsin, arkadaşını kılavuzla yönlendir.'}</p>`;
+ if(!S.run)h+=`<div class="card end">${S.res=='win'?'Bomba etkisiz hale getirildi!'+(S.earn?' +'+S.earn+' akçe':'')+(S.xp?' · +'+S.xp+' XP':''):'Bomba patladı. '+why()}</div>`+
   endBtns();
  $('app').innerHTML=S.ph?h+intro():h+jok(def)+voiceBtn()+(def?bomb():manual());
  stage();const bt=$('bt');if(bt){let t0=0;
@@ -283,15 +317,70 @@ LV.splice(8,0,{n:'Demirci',m:'wbskpdg',t:520,hr:.35,bo:1,nw:['pn'],loc:'Sirkeci 
 ['sea','tower','lamps','ship','cols','kiz','cols','lamps','ship','castle','bridge'].forEach((x,i)=>LV[i].sc=x);
 LV.forEach((l,i)=>{if(i>1)l.v=1;if(i>7){l.op=1;l.tl=1;l.pn=1}});LV[2].nw=['vc'];
 const NL=LV.length;
+LV.push(
+{n:'Usta Bomba I',wv:['wb','sk','p'],m:'wbskp',t:420,bo:1,v:1,req:3,loc:'Kapalıçarşı Kasası',sc:'lamps',th:LV[2].th,nw:['bs'],radio:'Üç evrelik bir kasa. Bir evreyi bitirince sıradaki açılır.',wr:['Evre 1: kablolar ve düğme.','Evre 2: şalterler ve semboller. Işıklar gidebilir.','Evre 3: kapağın altındaki borular. Son evre!']},
+{n:'Usta Bomba II',wv:['wb','sk','pd','g'],m:'wbskpdg',t:560,hr:.35,bo:1,op:1,tl:1,v:1,req:7,loc:'Boğaz Hanı',sc:'ship',th:LV[3].th,nw:['bs'],radio:'Dört evre. Isı yükseliyor, operatör hazır olsun.',wr:['Evre 1: kablolar ve düğme.','Evre 2: şalterler ve semboller.','Evre 3: borular ve kadran. Alet çantasını kullan.','Evre 4: son evre, dişliler.']},
+{n:'Usta Bomba III',wv:['wbs','kp','dg','fl'],m:'wbskpdgfl',t:700,hr:.45,pen:.35,bo:1,op:1,tl:1,pn:1,v:1,req:10,loc:'Fitil Ustasının Atölyesi',sc:'castle',th:LV[9].th,nw:['bs'],radio:'Dört evre, hata kolay affetmez. Birlikte çalışın.',wr:['Evre 1: kablolar, düğme, şalterler. Pensenizi hazırlayın.','Evre 2: semboller ve borular.','Evre 3: kadran ve dişliler. Isıya dikkat.','Evre 4: fener ve çift anahtar. Son evre!']});
+const MX=LV.length;
 const MN={w:'Kablolar',b:'Düğme',s:'Şalterler',k:'Semboller',d:'Kadran',f:'Fener',l:'Çift anahtar',p:'Sarnıç boruları',g:'Dişliler'};
 let cur=0,PR={u:0,s:[],f:[]};
 try{PR=JSON.parse(localStorage.getItem('fitil'))||PR}catch(e){}
-PR.f=PR.f||[];function savePR(){try{localStorage.setItem('fitil',JSON.stringify(PR))}catch(e){}}
-function unlock(){if(cur>=NL){PR.m=Math.max(PR.m||0,mar+1);savePR();return}PR.u=Math.min(NL-1,Math.max(PR.u,cur+1));PR.s[cur]=Math.max(PR.s[cur]||0,3-S.st);try{localStorage.setItem('fitil',JSON.stringify(PR))}catch(e){}}
+PR.f=PR.f||[];PR.a=PR.a||0;PR.xp=PR.xp||0;PR.skin=PR.skin||'tek';PR.up=Object.assign({mm:1,pn:1,cl:1,kr:1},PR.up||{});function savePR(){try{localStorage.setItem('fitil',JSON.stringify(PR))}catch(e){}}
+const RK=[['Çırak',0],['Kalfa',300],['Usta',800],['Uzman',1500],['Fitil Ustası',2800]];
+const SK={tek:{n:'Teknisyen Panosu',c:0x142224,m:.55,r:.55,ac:0x2a9d8f,ae:0x1b6f66,bay:0x0f2123,bar:0x0c1617},
+ tel:{n:'Telgraf Kutusu',c:0x6b4a2a,m:.08,r:.8,ac:0xd9a441,ae:0x6a4a10,bay:0x2a1c10,bar:0x1e140c},
+ saha:{n:'Saha Kasası',c:0x4a5a3a,m:.25,r:.7,ac:0xd9d2a0,ae:0x6a6540,bay:0x20261b,bar:0x161b12},
+ altin:{n:'Fitil Ustası Kasası',c:0x101010,m:.8,r:.35,ac:0xe8b84f,ae:0x8a6410,bay:0x1a1810,bar:0x0a0a08}};
+const SKI={tek:0,tel:1,saha:2,altin:4};
+const rankIdx=x=>{let r=0;RK.forEach((k,i)=>{if(x>=k[1])r=i});return r};
+const skinOpen=k=>rankIdx(PR.xp)>=SKI[k];
+const xpOf=()=>cur>=MX?40+5*mar:40+(S.st==0?30:S.st==1?10:0)+(cur>=NL?100:0)+Math.min(20,Math.floor(S.left/20000));
+function gainXP(n){if(!n)return;const b=rankIdx(PR.xp);PR.xp+=n;savePR();const a=rankIdx(PR.xp);
+ if(a>b){const ns=Object.keys(SKI).filter(k=>SKI[k]>b&&SKI[k]<=a).map(k=>SK[k].n);toast('Rütbe: '+RK[a][0]+(ns.length?' · Yeni kasa: '+ns[0]:''));[392,523,659,784].forEach((f,i)=>setTimeout(()=>snd(f,.3,'triangle',.12),i*140))}}
+const earn=()=>cur>=MX?25+5*mar:Math.round(25+cur*4+(cur>=NL?40:0)+(3-S.st)*12+Math.min(40,Math.floor(S.left/10000)));
+function unlock(){S.earn=earn();S.xp=xpOf();PR.a+=S.earn;if(cur>=MX){PR.m=Math.max(PR.m||0,mar+1);savePR();return}if(cur>=NL){PR.s[cur]=Math.max(PR.s[cur]||0,3-S.st);savePR();return}PR.u=Math.min(NL-1,Math.max(PR.u,cur+1));PR.s[cur]=Math.max(PR.s[cur]||0,3-S.st);try{localStorage.setItem('fitil',JSON.stringify(PR))}catch(e){}}
 const MI={w:'〰',b:'◉',s:'⇅',k:'✦',d:'◔',f:'☼',l:'⚿',p:'≈',g:'⚙'};
-function menu(){S=null;P={};T&&T.reset();pop('');if(conn&&conn.open)conn.send({menu:1});
- $('app').innerHTML='<h1>Fitil</h1><p>Bir seviye seç. Bitirdikçe sıradaki açılır, hatasız bitirirsen 3 yıldız alırsın.</p>'+LV.slice(0,NL).map((l,i)=>{const lk=i>PR.u,n=PR.s[i]||0;
-  return '<button class="lv'+(lk?' lock':'')+'" '+(lk?'disabled':'')+' onclick="newRound('+i+')"><span class="no">'+(i+1)+'</span><b>'+l.n+'</b><span class="st">'+(lk?'🔒':'★'.repeat(n)+'<u>'+'★'.repeat(3-n)+'</u>')+'</span><small>'+l.loc+' · '+l.t/60+' dk'+(l.bo?' · kesinti':'')+(l.hr?' · ısı':'')+'</small><span class="chips">'+[...l.m].map(c=>'<i title="'+MN[c]+'">'+MI[c]+'</i>').join('')+'</span></button>'}).join('')+(PR.s[NL-1]?'<button class="lv mar" onclick="startMar()"><span class="no">∞</span><b>Fitil Maratonu</b><small>Rekor: '+(PR.m||0)+' bomba</small></button>':'')}
+const bosses=()=>'<h3 class="bh">Usta Bombalar</h3>'+LV.slice(NL,MX).map((l,j)=>{const i=NL+j,lk=!(PR.s[l.req]>0),n=PR.s[i]||0;
+ return '<button style="animation-delay:'+(i*55)+'ms" class="lv boss'+(lk?' lock':'')+'" '+(lk?'disabled':'')+' onclick="newRound('+i+')"><span class="no">★</span><b>'+l.n+'</b><span class="st">'+(lk?'🔒':'★'.repeat(n)+'<u>'+'★'.repeat(3-n)+'</u>')+'</span><small>'+l.loc+' · '+l.wv.length+' evre · '+l.t/60+' dk'+(lk?' · '+(l.req+1)+'. seviyeyi bitirince açılır':'')+'</small><span class="chips">'+l.wv.map(w=>'<i>'+[...w].map(c=>MI[c]).join('')+'</i>').join('')+'</span></button>'}).join('');
+const UPG=[{k:'mm',n:'Multimetre',d:['Dokunduğun kabloyu ölçer.','Dokunduğun kabloyu ve iki yanındakini ölçer.','Dokunuşta dört kabloyu birden ölçer.']},
+ {k:'pn',n:'Pense',d:['Kalın kabloları keser.','Penseyle yapılan bir yanlış kesim turda bir kez affedilir.','Penseyle yapılan iki yanlış kesim turda affedilir.']},
+ {k:'cl',n:'Soğutma pompası',d:['Dokunuşta ısıyı 8 düşürür, 1,2 sn bekler.','Isıyı 10 düşürür, 1 sn bekler.','Isıyı 12 düşürür, 0,8 sn bekler.']},
+ {k:'kr',n:'Kronometre',d:['Her bombada normal süre.','Her bombada +15 saniye.','Her bombada +30 saniye.']}],COST=[0,120,300];
+function workshop(){$('app').innerHTML='<h1>Atölye</h1><div class="card"><b>Akçe: '+PR.a+'</b><br><small>Bomba çözerek akçe kazanırsın. Gelişmeler oda sahibinin kaydında durur ve bütün ekip için geçerlidir.</small></div>'+UPG.map(u=>{const l=PR.up[u.k],nx=l<3?COST[l]:0;
+  return '<div class="card up"><div><b>'+u.n+'</b> <span class="pips">'+'●'.repeat(l)+'○'.repeat(3-l)+'</span><br><small>'+u.d[l-1]+(l<3?'<br>Sonraki: '+u.d[l]:'')+'</small></div>'+(l<3?`<button class="b" ${PR.a<nx?'disabled':''} onclick="buy('${u.k}')">Yükselt · ${nx}</button>`:'<span class="max">Tam</span>')+'</div>'}).join('')+'<button class="b" onclick="menu(1)">Menüye dön</button>'}
+function buy(k){const l=PR.up[k];if(l>=3||PR.a<COST[l])return;PR.a-=COST[l];PR.up[k]=l+1;savePR();snd(660,.15,'sine',.1);workshop()}
+const rkInfo=()=>{const i=rankIdx(PR.xp),nx=RK[i+1],c0=RK[i][1];return{name:RK[i][0],nx,pct:nx?Math.round((PR.xp-c0)/(nx[1]-c0)*100):100}};
+const hx=n=>'#'+n.toString(16).padStart(6,'0');
+const profileCard=()=>{const r=rkInfo();
+ return '<div class="card prof"><div><b class="rkn">'+r.name+'</b> <small>'+PR.xp+' XP'+(r.nx?' · sonraki rütbe: '+r.nx[0]+' ('+r.nx[1]+')':' · en yüksek rütbe')+'</small></div><div class="xpbar"><i style="width:'+r.pct+'%"></i></div><div class="skins">'
+ +Object.keys(SK).map(k=>{const q=SK[k],o=skinOpen(k);return `<button class="sk${PR.skin==k?' on':''}" ${o?'':'disabled'} onclick="setSkin('${k}')" style="--c:${hx(q.c)};--a:${hx(q.ac)}"><i></i><span>${q.n}</span><small>${o?(PR.skin==k?'Seçili':'Seç'):RK[SKI[k]][0]+' rütbesinde açılır'}</small></button>`}).join('')+'</div></div>'};
+const guestWait=()=>'<h1>Fitil</h1><div class="card">Oda sahibi seviye seçiyor…</div>'+profileCard();
+function setSkin(k){if(!skinOpen(k))return;PR.skin=k;savePR();if(host)menu(1);else $('app').innerHTML=guestWait()}
+let mview='map',sel=-1;
+const MAPXY=[[335,300],[312,262],[262,318],[225,258],[300,340],[415,345],[385,238],[270,280],[352,326],[468,150],[505,200],[205,345],[430,270],[575,95]];
+function setView(v){mview=v;menu(1)}
+function pickNode(i){sel=i;menu(1)}
+const lockOf=i=>i>=NL?!(PR.s[LV[i].req]>0):i>PR.u;
+const lvCard=(l,i)=>{const lk=lockOf(i),n=PR.s[i]||0;
+ return '<button style="animation-delay:'+i*55+'ms" class="lv'+(lk?' lock':'')+'" '+(lk?'disabled':'')+' onclick="newRound('+i+')"><span class="no">'+(i+1)+'</span><b>'+l.n+'</b><span class="st">'+(lk?'🔒':'★'.repeat(n)+'<u>'+'★'.repeat(3-n)+'</u>')+'</span><small>'+l.loc+' · '+l.t/60+' dk'+(l.bo?' · kesinti':'')+(l.hr?' · ısı':'')+'</small><span class="chips">'+[...l.m].map(c=>'<i title="'+MN[c]+'">'+MI[c]+'</i>').join('')+'</span></button>'};
+const marCard=()=>PR.s[NL-1]?'<button class="lv mar" onclick="startMar()"><span class="no">∞</span><b>Fitil Maratonu</b><small>Rekor: '+(PR.m||0)+' bomba</small></button>':'';
+const mapSvg=()=>{const pt=i=>MAPXY[i].join(','),up=Math.min(PR.u,NL-1);
+ let h='<svg viewBox="0 0 700 440" class="map" role="img"><title>İstanbul haritası</title><rect width="700" height="440" fill="#142628"/><rect width="700" height="30" fill="#12404a"/><path d="M0 420Q200 400 350 430T700 410V440H0z" fill="#12404a"/>'
+ +'<path d="M650 20C610 120 540 170 490 235S390 340 340 440" fill="none" stroke="#12404a" stroke-width="46" stroke-linecap="round"/><path d="M355 305C300 285 240 275 175 250" fill="none" stroke="#12404a" stroke-width="22" stroke-linecap="round"/>'
+ +'<polyline points="'+[...Array(NL).keys()].map(pt).join(' ')+'" fill="none" stroke="#2a4a4a" stroke-width="3" stroke-dasharray="6 6"/><polyline points="'+[...Array(up+1).keys()].map(pt).join(' ')+'" fill="none" stroke="#2a9d8f" stroke-width="3"/>';
+ for(let i=0;i<MX;i++){const b=i>=NL,lk=lockOf(i),n=PR.s[i]||0,nx=!b&&i==PR.u&&!n,[x,y]=MAPXY[i];
+  h+='<g class="nd'+(lk?' lk':'')+(sel==i?' sel':'')+'" onclick="pickNode('+i+')">'+(nx?'<circle class="pulse" cx="'+x+'" cy="'+y+'" r="16"/>':'')
+   +(b?'<rect class="bb" x="'+(x-13)+'" y="'+(y-13)+'" width="26" height="26" rx="5" transform="rotate(45 '+x+' '+y+')"/>':'<circle class="cc" cx="'+x+'" cy="'+y+'" r="15"/>')
+   +'<text class="nt" x="'+x+'" y="'+(y+5)+'" text-anchor="middle">'+(b?'★':lk?'🔒':i+1)+'</text>'+(n?'<text class="ns" x="'+x+'" y="'+(y+30)+'" text-anchor="middle">'+'★'.repeat(n)+'</text>':'')+'</g>'}
+ return h+'</svg>'};
+const nodeInfo=()=>{if(sel<0||sel>=MX)return '<div class="card"><small>Haritada bir noktaya dokun.</small></div>';
+ const l=LV[sel],b=sel>=NL,lk=lockOf(sel),n=PR.s[sel]||0;
+ return '<div class="card"><b class="il">'+(b?l.n:(sel+1)+'. '+l.n)+'</b> <span class="st2">'+(lk?'🔒':'★'.repeat(n)+'☆'.repeat(3-n))+'</span><br><small>'+l.loc+' · '+(b?l.wv.length+' evre · ':'')+l.t/60+' dk'+(l.bo?' · kesinti':'')+(l.hr?' · ısı':'')+'</small><div class="chips">'
+  +(b?l.wv.map(w=>'<i>'+[...w].map(c=>MI[c]).join('')+'</i>').join(''):[...l.m].map(c=>'<i title="'+MN[c]+'">'+MI[c]+'</i>').join(''))+'</div>'
+  +(lk?'<small>'+(b?(l.req+1)+'. seviyeyi bitirince açılır.':'Önceki seviyeyi bitirince açılır.')+'</small>':'<button class="b" onclick="newRound('+sel+')">Başla</button>')+'</div>'};
+function menu(keep){S=null;P={};T&&T.reset();pop('');if(!keep){sel=cur<MX?cur:-1;if(conn&&conn.open)conn.send({menu:1})}
+ $('app').innerHTML='<h1>Fitil</h1>'+`<div class="mbar card"><span>Akçe <b>${PR.a}</b></span><span><button class="b" onclick="workshop()">Atölye</button> <button class="b" onclick="setView('${mview=='map'?'list':'map'}')">${mview=='map'?'Liste':'Harita'}</button></span></div>`
+  +profileCard()+(mview=='map'?mapSvg()+nodeInfo()+marCard():'<p>Bir seviye seç. Bitirdikçe sıradaki açılır, hatasız bitirirsen 3 yıldız alırsın.</p>'+LV.slice(0,NL).map(lvCard).join('')+bosses()+marCard())}
 let mp=0,kh=0,kyh=0;
 const rel=()=>{if(kh){kh=0;act({t:'kd',v:0})}if(kyh){kyh=0;act({t:'ky',v:0})}};
 addEventListener('pointerup',rel);addEventListener('pointercancel',rel);
@@ -299,25 +388,25 @@ const jok=def=>!S.run?'':def?(!S.jk.h&&S.st>0?`<button class="b" onclick="act({t
 const PN=p=>[p>>2&1,p>>1&1,p&1].map(b=>b?'U':'K').join('');
 const DG=['☀','☾','✿','⚓','☯','✈'],CN={r:'kırmızı',b:'mavi',y:'sarı',w:'beyaz'},FC=['kırmızı','mavi','sarı'],PW=['çift','tek'];
 const dialSol=(d,bat,R)=>(R.dt[d.sym]+(bat%2==R.dp?R.da:0))%10;
-const pipeSvg=R=>{const vc=['#d63c3c','#2f6fd6','#e8c22e','#f1efe6'];return '<svg viewBox="0 0 300 150" width="100%">'+R.pm.map((m,k)=>m.map(v=>'<line x1="40" y1="'+(30+k*45)+'" x2="250" y2="'+(25+v*33)+'" stroke="#2c5b8a" stroke-width="4"/>').join('')).join('')+[0,1,2].map(k=>'<circle cx="40" cy="'+(30+k*45)+'" r="14" fill="#ffd24a" stroke="#333"/><text x="40" y="'+(35+k*45)+'" text-anchor="middle" font-size="14">'+(k+1)+'</text>').join('')+vc.map((c,v)=>'<circle cx="250" cy="'+(25+v*33)+'" r="13" fill="'+c+'" stroke="#333"/>').join('')+'</svg>'};
+const pipeSvg=R=>{const vc=['#d63c3c','#2f6fd6','#e8c22e','#f1efe6'];return '<svg viewBox="0 0 340 150" width="100%">'+R.pm.map((m,k)=>m.map(v=>'<line x1="40" y1="'+(30+k*45)+'" x2="250" y2="'+(25+v*33)+'" stroke="#2c5b8a" stroke-width="4"/>').join('')).join('')+[0,1,2].map(k=>'<circle cx="40" cy="'+(30+k*45)+'" r="14" fill="#ffd24a" stroke="#333"/><text x="40" y="'+(35+k*45)+'" text-anchor="middle" font-size="14">'+(k+1)+'</text>').join('')+vc.map((c,v)=>'<circle cx="250" cy="'+(25+v*33)+'" r="13" fill="'+c+'" stroke="#333"/><text x="270" y="'+(30+v*33)+'" font-size="12" fill="#2a2a22">'+['kırmızı','mavi','sarı','beyaz'][v]+'</text>').join('')+'</svg>'};
 const why=()=>S.bw=='h'?'Neden: üç hata birikti ('+S.sl.join(', ')+').':S.bw=='i'?'Neden: kasa aşırı ısındı, modül çözerek ısıyı düşürmeliydiniz.':'Neden: süre doldu. Çözülmeyen: '+[...S.mods].filter(c=>!S.ok[c]).map(c=>MN[c]).join(', ')+'.';
 const PG=['Genel','Kablolar','Düğme','Şalterler','Semboller','Kadran','Fener','Çift anahtar','Sarnıç boruları','Dişliler'];
 function manual(){
  const nm=o=>[...S.mods].filter(c=>o[c]).map(c=>o[c]).join(', ');
  const fr=nm({w:'kablolar',b:'düğme',s:'şalterler',k:'semboller',l:'kilit düğmesi'}),bk=nm({d:'kadran',f:'fener'}),ak=nm({p:'sarnıç boruları',g:'dişliler'});
- const loc='Ön yüzde '+fr+' ve üstteki şeritte sayaç, hata ve durum lambaları var. Arka yüzde seri no, piller ve gösterge lambası (KRK, SES ya da FRK; yanık ya da sönük)'+(bk?' ile '+bk:'')+' bulunur.'+(ak?' Alt kapakta '+ak+' var.':'')+' Arkadaşından bombayı çevirmesini iste.';
+ const loc='Ön yüzde '+fr+' ve üstteki şeritte sayaç, hata ve durum lambaları var. Arka yüzde seri no, piller ve gösterge lambası (KRK, SES ya da FRK; yanık ya da sönük)'+(bk?' ile '+bk:'')+' bulunur.'+(ak?' Kapağın altında '+ak+' var.':'')+' Arkadaşından bombayı çevirmesini iste.';
  const R=S.R,w=R.w,b=R.bt,L=a=>'<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>',T2=a=>'<table>'+a.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
  const pg=[
   '<p>Kılavuz sürümü <b>'+S.id+'</b>: her turda kurallar değişir, eski turdan ezber yok.</p><p>'+loc+'</p><p>Bütün modüller çözülünce bomba durur. Her hata saati %'+Math.round(S.pen*100)+' hızlandırır, 3. hatada bomba patlar. Her biriniz tur başına bir kez joker kullanabilirsiniz.</p>',
-  '<p>4 kablo var. Kuralları sırayla dene, ilk uyan geçerli.'+(LV[S.lv].pn?' Kalın, parlak (örgülü) kablolar yalnızca pense ile kesilir, elle denersen hata sayılır.':'')+'</p>'+L((w.tl?['Üzerinde mor ışıkta işaret görünen kablo varsa (UV fener): onu kes.']:[]).concat(['Pil sayısı '+w.b1+' veya daha fazla ve '+w.x+' dışındaki gösterge lambası yanıksa: son kabloyu kes.','Birden fazla '+CN[w.c1]+' kablo var ve seri no son rakamı '+PW[w.p]+'se: son '+CN[w.c1]+' kabloyu kes.','Son kablo '+CN[w.c2]+' ve hiç '+CN[w.c1]+' kablo yoksa: ilk kabloyu kes.','Tam olarak bir '+CN[w.c3]+' kablo varsa: ilk kabloyu kes.','Birden fazla '+CN[w.c2]+' kablo varsa: son kabloyu kes.',(w.tl?'Hiçbiri uymazsa: multimetreyle ölç, direnci en yüksek kabloyu kes.':'Hiçbiri uymazsa: '+(w.j+1)+'. kabloyu kes.')])),
-  L(['Yazı '+b.l+' ise: hızlıca bas ve bırak (yarım saniyeden kısa).','Düğme '+CN[b.c]+' ise: hızlıca bas ve bırak.','Diğer durumlarda: basılı tut. Sayaçta saniyenin son hanesi '+(b.h?'seri no son rakamı ile pil sayısının toplamının son hanesine':'seri no son rakamına')+' eşit olduğunda bırak.']),
-  '<p>4 şalter ve üstlerinde 4 lamba var, şalterlerin hepsi aşağıda başlar. Her şalter '+(R.sw.o==1?'kendisinin sağındaki lambaya bakar (4. şalter için 1. lamba)':'kendisinin solundaki lambaya bakar (1. şalter için 4. lamba)')+'. O lamba yanıyorsa şalter yukarıda, sönükse aşağıda olmalı. Seri no son rakamı '+PW[R.sw.p]+' ise bütün sonuçları tersine çevir. Ayarlayınca ONAY tuşuna bas.</p>',
-  '<p>Bombadaki 4 sembol aşağıdaki satırlardan yalnızca birinde bulunur. O satırı bul, sembollere o satırdaki '+(R.kr?'sağdan sola':'soldan sağa')+' sırayla bastır.</p>'+R.cols.map(c=>'<div class="sym">'+c.join(' ')+'</div>').join(''),
-  '<p>Kadranda bir sembol ve bir sayı görünür. Sembolün hedef sayısını tabloda bul. Pil sayısı '+PW[R.dp]+' ise hedefe '+R.da+' ekle ve sadece son haneyi al. Okları kullanarak sayıyı hedefe getir, MÜHÜR tuşuna bas.</p>'+T2(DG.map((g,i)=>[g,R.dt[i]])),
-  '<p>Fener 3 sinyal yakıp söner, sonra başa döner. K kısa, U uzun yanıştır. Deseni tabloda bul ve yazan renkteki düğmeye bas.</p>'+T2([0,1,2,3,4,5,6,7].map(q=>[PN(q),FC[R.ft[q]]])),
-  '<p>Bombadaki KİLİT düğmesi ancak iki kişi aynı anda basılı tutarsa açılır. Sen sayfanın üstündeki anahtarı, arkadaşın bombadaki KİLİT düğmesini 2,5 saniye birlikte basılı tutun. Biriniz erken bırakırsa süre sıfırlanır. Birlikte başlamak için geri sayım yapın.</p>',
-  '<p>Sarnıçta 3 sızıntı lambası ve 4 vana (kırmızı, mavi, sarı, beyaz) var. Şemada her sızıntıdan iki vanaya boru gider. Yanan her sızıntının vanalarını KAPAT, geri kalan bütün vanalar AÇIK kalsın. Vanalara dokunarak durumu çevir, sonra KONTROL tuşuna bas. Bu modül bombanın Alt kapağında.</p>'+pipeSvg(R),
-  '<p>Dişlilerin üzerinde diş sayısı yazar. Dişlilere sırayla dokunmalısın: '+(R.gr.o?'en çok dişliden en aza':'en az dişliden en çoğa')+'. Seri no son rakamı '+PW[R.gr.p]+' ise sırayı tersine çevir. Yanlış dişli seriyi baştan başlatır. Bu modül Alt kapakta.</p>'
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> kabloların renklerini soldan sağa (1-4), seri no son rakamını, pil sayısını, gösterge lambasının adını ve yanık mı sönük mü olduğunu. Seri no, pil ve gösterge kasanın arka yüzünde.</p><p>4 kablo var. Kuralları sırayla dene, ilk uyan geçerli.'+(LV[S.lv].pn?' Kalın, parlak (örgülü) kablolar yalnızca pense ile kesilir, elle denersen hata sayılır.':'')+'</p>'+L((w.tl?['Üzerinde mor ışıkta işaret görünen kablo varsa (UV fener): onu kes.']:[]).concat(['Pil sayısı '+w.b1+' veya daha fazla ve '+w.x+' dışındaki gösterge lambası yanıksa: son kabloyu kes.','Birden fazla '+CN[w.c1]+' kablo var ve seri no son rakamı '+PW[w.p]+'se: son '+CN[w.c1]+' kabloyu kes.','Son kablo '+CN[w.c2]+' ve hiç '+CN[w.c1]+' kablo yoksa: ilk kabloyu kes.','Tam olarak bir '+CN[w.c3]+' kablo varsa: ilk kabloyu kes.','Birden fazla '+CN[w.c2]+' kablo varsa: son kabloyu kes.',(w.tl?'Hiçbiri uymazsa: multimetreyle ölç, direnci en yüksek kabloyu kes.':'Hiçbiri uymazsa: '+(w.j+1)+'. kabloyu kes.')]))+'<p class="how"><b>Yapılacak:</b> Kesilecek kablonun numarasını söyle (soldan sağa 1-4). Bomba uzmanı o kabloya dokunur. Yanlış kablo hata sayılır ve kesilen kablo geri gelmez.'+(w.tl?' Mor işaret için UV fener, direnç için multimetre kullanılır. Sonucu bomba uzmanı söyler.':'')+'</p>',
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> düğmenin rengini ve üstündeki yazıyı. Basılı tutma gerekirse seri no son rakamını'+(b.h?' ve pil sayısını':'')+' da iste.</p>'+L(['Yazı '+b.l+' ise: hızlıca bas ve bırak (yarım saniyeden kısa).','Düğme '+CN[b.c]+' ise: hızlıca bas ve bırak.','Diğer durumlarda: basılı tut. Sayaçta saniyenin son hanesi '+(b.h?'seri no son rakamı ile pil sayısının toplamının son hanesine':'seri no son rakamına')+' eşit olduğunda bırak.'])+'<p class="how"><b>Yapılacak:</b> Hızlı basmak için bomba uzmanı düğmeye kısaca dokunup bırakır (yarım saniyeden kısa). Basılı tutmak için düğmeye basıp tutar. Sayaç, kasanın üstündeki turuncu dijital saattir (dk:sn). Son hane saniyenin birler basamağıdır: 2:37 için 7. Doğru an gelince "şimdi bırak" de.</p>',
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> 4 lambanın soldan sağa yanık mı sönük mü olduğunu ve seri no son rakamını (arka yüz).</p><p>4 şalter ve üstlerinde 4 lamba var, şalterlerin hepsi aşağıda başlar. Her şalter '+(R.sw.o==1?'kendisinin sağındaki lambaya bakar (4. şalter için 1. lamba)':'kendisinin solundaki lambaya bakar (1. şalter için 4. lamba)')+'. O lamba yanıyorsa şalter yukarıda, sönükse aşağıda olmalı. Seri no son rakamı '+PW[R.sw.p]+' ise bütün sonuçları tersine çevir. Ayarlayınca ONAY tuşuna bas.</p><p class="how"><b>Yapılacak:</b> Her şalter için ilgili lambaya bak: yanıksa yukarı, sönükse aşağı. Seri no kuralı varsa sonucu tersine çevir. Bomba uzmanı şalterlere dokunarak çevirir, hepsi hazır olunca ONAY tuşuna basar.</p>',
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> bombadaki 4 sembolün hangileri olduğunu (sırası önemli değil).</p><p>Bombadaki 4 sembol aşağıdaki satırlardan yalnızca birinde bulunur. O satırı bul, sembollere o satırdaki '+(R.kr?'sağdan sola':'soldan sağa')+' sırayla bastır.</p>'+R.cols.map(c=>'<div class="sym">'+c.join(' ')+'</div>').join('')+'<p class="how"><b>Yapılacak:</b> Sembollerin basılacak sırasını bomba uzmanına söyle. Doğru tuş yeşile döner. Yanlış tuş hata sayılır ve sıra baştan başlar.</p>',
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> kadranda görünen sembolü ve pil sayısını (kadran ve pil arka yüzde).</p><p>Kadranda bir sembol ve bir sayı görünür. Sembolün hedef sayısını tabloda bul. Pil sayısı '+PW[R.dp]+' ise hedefe '+R.da+' ekle ve sadece son haneyi al. Okları kullanarak sayıyı hedefe getir, MÜHÜR tuşuna bas.</p>'+T2(DG.map((g,i)=>[g,R.dt[i]]))+'<p class="how"><b>Örnek:</b> Sembolün hedefi 8 ve eklenecek sayı 3 ise 8 + 3 = 11, sadece son hane alınır: hedef 1. Bomba uzmanı yukarı ok ile sayıyı 1 yapar ve MÜHÜR tuşuna basar.</p>',
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> fenerin yanıp sönme desenini: kısa (K) ve uzun (U) yanışları sırayla.</p><p>Fener 3 sinyal yakıp söner, sonra başa döner. K kısa, U uzun yanıştır. Deseni tabloda bul ve yazan renkteki düğmeye bas.</p>'+T2([0,1,2,3,4,5,6,7].map(q=>[PN(q),FC[R.ft[q]]]))+'<p class="how"><b>Yapılacak:</b> Bomba uzmanı sinyalleri sesli söyler (örnek: kısa, kısa, uzun = KKU). Sen tablodan rengi bul, o renkteki düğmeye bomba uzmanı basar. Fener sürekli tekrar eder, kaçırırsa bir sonraki turu bekler.</p>',
+  '<p class="ask"><b>Ortak iş:</b> bu modülü ancak ikiniz birlikte çözersiniz.</p><p>Bombadaki KİLİT düğmesi ancak iki kişi aynı anda basılı tutarsa açılır. Sen sayfanın üstündeki anahtarı, arkadaşın bombadaki KİLİT düğmesini 2,5 saniye birlikte basılı tutun. Biriniz erken bırakırsa süre sıfırlanır. Birlikte başlamak için geri sayım yapın.</p>',
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> hangi sızıntı lambalarının yandığını (1-3, soldan sağa).</p><p>Sarnıçta 3 sızıntı lambası ve 4 vana (kırmızı, mavi, sarı, beyaz) var. Şemada her sızıntıdan iki vanaya boru gider. Yanan her sızıntının vanalarını KAPAT, geri kalan bütün vanalar AÇIK kalsın. Vanalara dokunarak durumu çevir, sonra KONTROL tuşuna bas. Bu modül kapağın altında: kasanın ön yüzünde kapağı yukarı kaydırınca görünür.</p>'+pipeSvg(R)+'<p class="how"><b>Yapılacak:</b> Kapatılacak vanaların renklerini söyle. Bomba uzmanı o vanalara dokunur (kapanan vananın ışığı kırmızı olur). Hepsi hazırsa KONTROL tuşuna basar.</p>',
+  '<p class="ask"><b>Bomba uzmanından öğren:</b> dişlilerin üstündeki sayıları (diş sayısı) ve seri no son rakamını.</p><p>Dişlilerin üzerinde diş sayısı yazar. Dişlilere sırayla dokunmalısın: '+(R.gr.o?'en çok dişliden en aza':'en az dişliden en çoğa')+'. Seri no son rakamı '+PW[R.gr.p]+' ise sırayı tersine çevir. Yanlış dişli seriyi baştan başlatır. Bu modül kapağın altında. Bomba uzmanı dişlilere sırayla dokunur, doğru dişli yeşile döner.</p>'
  ];
  const ix=[0,...[...'wbskdflpg'].map((c,i)=>S.mods.includes(c)?[1,2,3,4,5,6,7,8,9][i]:-1).filter(i=>i>0)].sort((a,b)=>a-b);if(!ix.includes(mp))mp=0;
  return '<div class="tabs">'+ix.map(i=>'<button class="tab'+(i==mp?' on':'')+'" onclick="mp='+i+';draw()">'+PG[i]+'</button>').join('')+'</div>'+opp()+(S.mods.includes('l')?`<button class="b key" onpointerdown="kyh=1;act({t:'ky',v:1})" oncontextmenu="return false">${S.kd?'Arkadaşın basıyor: sen de BAS':'Anahtarı basılı tut'}</button>`:'')+'<div class="card man"><h3>'+PG[mp]+'</h3>'+pg[mp]+'</div>'}
@@ -330,23 +419,26 @@ let ls=-1,P={};
 function tickFx(l){if(!S||!S.run)return;const s=Math.ceil(l/1000);if(s!=ls){ls=s;snd(s<=30?1300:900,.05,'square',.05);T&&T.pulse()}}
 const vib=p=>navigator.vibrate&&navigator.vibrate(p);
 function anim(c){const a=$('app');a.classList.remove('in','sh');void a.offsetWidth;a.classList.add(c)}
+function toast(m){const e=$('toast');e.textContent=m;e.className='';void e.offsetWidth;e.className='show'}
 function pop(c){const e=$('flash');e.className='';void e.offsetWidth;e.className=c}
 function fx(){
  if(P.r==S.round&&S.bn>P.bn){boT=Date.now();snd(220,.7,'sawtooth',.2,40)}
+ if(P.r==S.round&&S.wvs&&S.wv>P.wv){toast('Evre '+(S.wv+1)+' / '+S.wvs.length+' · +40 sn');[523,659,784].forEach((f,i)=>setTimeout(()=>snd(f,.25,'sine',.12),i*110));pop('won');anim('in');T&&T.again&&T.again()}
  const c=S.cut.reduce((a,b)=>a+b)+S.sw.reduce((a,b)=>a+b)+S.dl.v+S.pp.vv.reduce((a,b)=>a+b)+S.gr.n,o=S.ok.w+S.ok.b+S.ok.k+S.ok.s+S.ok.d+S.ok.f+S.ok.l+S.ok.p+S.ok.g+S.jk.t+S.jk.h;
  if(P.r!=S.round){T&&T.reset();T&&T.theme({...LV[S.lv].th,sc:LV[S.lv].sc});pop('');anim('in')}
  else if(P.run&&!S.run){
-  if(S.res=='win'){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.3,'sine',.12),i*120));T&&T.win();pop('won')}
+  if(S.res=='win'){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.3,'sine',.12),i*120));T&&T.win();pop('won');gainXP(S.xp)}
   else{noise(1.4,.5);snd(90,.9,'sawtooth',.3,30);vib([300,100,500]);T&&T.boom();pop('blast');anim('sh')}}
  else if(S.st>P.st){snd(170,.45,'sawtooth',.14,70);vib(200);T&&T.strike();pop('hit');anim('sh')}
  else if(c!=P.c)noise(.1,.25);
  else if(o>P.o||S.k.n>P.n){snd(880,.12,'sine',.12);setTimeout(()=>snd(1320,.15,'sine',.1),90)}
- P={r:S.round,run:S.run,st:S.st,c,o,n:S.k.n,bn:S.bn}}
+ P={r:S.round,run:S.run,st:S.st,c,o,n:S.k.n,bn:S.bn,wv:S.wv||0}}
 
-let tool=0,mic=null,mute=0,pend=null,vcall=null,VB=null,VG=null,MP={t:0,h:1,p:1},mar=0;
-const FI={op:'<b>Kontrol odası:</b> Kılavuzdaki oyuncu artık operatör. Sayfanın üstündeki panelden soğutma pompasına dokunarak ısıyı düşürür. Elektrik kesilince sigortaları doğru sırayla açar: doğru basışta devam eder, yanlışta baştan başlar.',tl:'<b>Aletler:</b> Bomba uzmanının alet çantası var. Multimetre seçip bir kabloya dokununca direnci okunur, UV fener mor işaretleri gösterir. Kılavuzdaki yeni kurallar bu ölçümleri ister, sonuçları sesli söyleyin.',vc:'<b>Telsiz:</b> Oyun içi sesli sohbet. Üstteki Telsiz düğmesiyle mikrofonu açın. Isı arttıkça ses bozulur, elektrik kesilince cızırdar.',pn:'<b>Pense:</b> Alet çantasına Pense eklendi. Kalın, parlak (örgülü) kablolar elle kesilemez: önce Pense seç, sonra kabloya dokun. Elle denersen hata sayılır.',mar:'<b>Maraton:</b> Bombalar art arda gelir ve gitgide zorlaşır. Her bombadan sonra ortak bir güç seçersiniz. Ne kadar ileri gidebilirsiniz?'};
+let tool=0,MM={r:0,v:{}},mic=null,mute=0,pend=null,vcall=null,VB=null,VG=null,MP={t:0,h:1,p:1},mar=0;
+const FI={bs:'<b>Usta Bomba:</b> Bu bomba evreler hâlinde açılır. Bir evrenin bütün modüllerini çözünce yeni modüller çıkar, süreye 40 saniye eklenir ve ısı biraz düşer. Hata hakkı, süre ve ısı bütün evreler için ortaktır. Her evrede kılavuzun sayfaları yenilenir.',op:'<b>Kontrol odası:</b> Kılavuzdaki oyuncu artık operatör. Sayfanın üstündeki panelden soğutma pompasına dokunarak ısıyı düşürür. Elektrik kesilince sigortaları doğru sırayla açar: doğru basışta devam eder, yanlışta baştan başlar.',tl:'<b>Aletler:</b> Bomba uzmanının alet çantası var. Multimetre seçip bir kabloya dokununca direnci okunur, UV fener mor işaretleri gösterir. Kılavuzdaki yeni kurallar bu ölçümleri ister, sonuçları sesli söyleyin.',vc:'<b>Telsiz:</b> Oyun içi sesli sohbet. Üstteki Telsiz düğmesiyle mikrofonu açın. Isı arttıkça ses bozulur, elektrik kesilince cızırdar.',pn:'<b>Pense:</b> Alet çantasına Pense eklendi. Kalın, parlak (örgülü) kablolar elle kesilemez: önce Pense seç, sonra kabloya dokun. Elle denersen hata sayılır.',mar:'<b>Maraton:</b> Bombalar art arda gelir ve gitgide zorlaşır. Her bombadan sonra ortak bir güç seçersiniz. Ne kadar ileri gidebilirsiniz?'};
 const intro=()=>`<div class="card"><h3>${LV[S.lv].loc}</h3><p class="radio">${LV[S.lv].radio}</p>${(LV[S.lv].nw||[]).map(k=>'<p>'+FI[k]+'</p>').join('')}${host?`<button class="b" onclick="act({t:'go'})">Hazırız, başlat</button>`:'<p>Oda sahibi başlatınca saat çalışır.</p>'}</div>`;
-const toolbar=()=>LV[S.lv].tl?`<div class="card"><b>Alet çantası</b> <button class="b" onclick="tool=tool=='mm'?0:'mm';$('ro').textContent=tool?'Multimetre seçili: bir kabloya dokun.':''">Multimetre</button> <button class="b" onclick="T.uv()">UV fener</button>${LV[S.lv].pn?`<button class="b" onclick="tool=tool=='pn'?0:'pn';$('ro').textContent=tool?'Pense seçili: kalın kabloları kesebilirsin.':''">Pense</button>`:''}<div id="ro"></div></div>`:'';
+const setTool=k=>{tool=tool==k?0:k;draw()};
+const toolbar=()=>LV[S.lv].tl?`<div class="card tools"><b>Alet çantası</b> <button class="b${tool==0?' on':''}" onclick="setTool(0)">El</button> <button class="b${tool=='mm'?' on':''}" onclick="setTool('mm')">Multimetre</button> <button class="b" onclick="T.uv()">UV fener</button>${LV[S.lv].pn?`<button class="b${tool=='pn'?' on':''}" onclick="setTool('pn')">Pense</button>`:''}<div id="ro">${tool=='mm'?'Multimetre seçili: ölçmek istediğin kabloya dokun. Kesmek için El seç.':tool=='pn'?'Pense seçili: kalın kabloları keser.':'El seçili: dokunduğun kablo kesilir.'}${Object.keys(MM.v).length?'<br>Ölçümler: '+Object.entries(MM.v).sort().map(([k,v])=>(+k+1)+'. kablo '+v+' Ω').join(' · '):''}</div></div>`:'';
 const opp=()=>!LV[S.lv].op?'':`<div class="card"><b>Kontrol odası</b><br>${S.hr?`<button class="b" onclick="act({t:'cl'})">Soğutma pompası (dokun)</button> `:''}${S.dk?`<br>Elektrik kesildi! Sigortaları doğru sırayla aç: ${[0,1,2].map(i=>`<button class="b" onclick="act({t:'br',i:${i}})">${i+1}</button>`).join(' ')} <small>(${S.bk.n}/3)</small>`:'<br><small>Hat normal.</small>'}</div>`;
 const voiceBtn=()=>LV[S.lv].v?`<button class="b" onclick="voice()">${mic?(mute?'🔇 Telsiz sessiz':'🎙 Telsiz açık'):'🎙 Telsizi aç'}</button>`:'';
 async function voice(){
@@ -359,13 +451,13 @@ function hookCall(c){vcall=c;c.on('stream',st=>{const a=new Audio();a.srcObject=
  bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=.7;for(let i=0;i<256;i++)cv[i]=Math.tanh((i/128-1)*3);ws.curve=cv;g.gain.value=1.6;
  src.connect(bp);bp.connect(ws);ws.connect(g);g.connect(ac.destination);VB=bp;VG=g})}
 const endBtns=()=>{if(!host)return '<p>Oda sahibi sonraki adımı seçiyor.</p>';
- if(cur>=NL){if(S.res=='win')return '<p>Bir güç seçin:</p>'+[['+30 sn','t'],['Isı %50 yavaş','h'],['Hatalar saati yarı hızlandırır','p']].map(x=>`<button class="b" onclick="marNext('${x[1]}')">${x[0]}</button>`).join(' ');
+ if(cur>=MX){if(S.res=='win')return '<p>Bir güç seçin:</p>'+[['+30 sn','t'],['Isı %50 yavaş','h'],['Hatalar saati yarı hızlandırır','p']].map(x=>`<button class="b" onclick="marNext('${x[1]}')">${x[0]}</button>`).join(' ');
   return `<p>Maraton bitti: ${mar} bomba.</p><button class="b" onclick="menu()">Menü</button>`}
  const nx=S.res=='win'&&cur<NL-1;
  return '<button class="b" onclick="newRound('+(nx?cur+1:cur)+')">'+(nx?'Sonraki seviye':'Tekrar dene')+'</button> <button class="b" onclick="menu()">Seviye seçimi</button>'};
 function mkMar(n){return{n:'Maraton '+(n+1),m:'wbskpdgfl'.slice(0,Math.min(9,2+n)),t:Math.max(180,300-n*10),hr:n>=3?.2+n*.03:0,bo:n>=2?1:0,op:n>=4?1:0,tl:n>=2?1:0,pn:n>=6?1:0,v:1,loc:'Fitil Maratonu',radio:'Bomba '+(n+1)+'. Güçlerinizi akıllıca seçin.',th:LV[n%NL].th,sc:LV[n%NL].sc,nw:[n==0?'mar':0,n==2?'tl':0,n==4?'op':0,n==6?'pn':0].filter(Boolean)}}
-function startMar(){mar=0;MP={t:0,h:1,p:1};LV[NL]=mkMar(0);newRound(NL)}
-function marNext(k){if(k=='t')MP.t+=30;if(k=='h')MP.h*=.5;if(k=='p')MP.p*=.5;mar++;LV[NL]=mkMar(mar);newRound(NL)}
+function startMar(){mar=0;MP={t:0,h:1,p:1};LV[MX]=mkMar(0);newRound(MX)}
+function marNext(k){if(k=='t')MP.t+=30;if(k=='h')MP.h*=.5;if(k=='p')MP.p*=.5;mar++;LV[MX]=mkMar(mar);newRound(MX)}
 /* Uyarlanan ses ve mekân sesleri */
 let b2=0,nextBo=0,boT=0;
 addEventListener('pointermove',e=>{const d=$('dk');d.style.setProperty('--x',e.clientX+'px');d.style.setProperty('--y',e.clientY+'px')});
@@ -411,12 +503,12 @@ function init3d(){
  T={pulse(){pulse=1},strike(){shake=.6;flash=1},
   boom(){bm.visible=false;bt=0;flash=3;bmat.opacity=1;ring.material.opacity=1;ring.scale.setScalar(1)},
   win(){dark.emissive.setHex(0x14803a);pl.color.setHex(0x3cff7a);flash=1.5},
-  reset(){if(T.theme)T.theme(DEF);ft=0;vp=0;bm.visible=true;bt=-1;bmat.opacity=0;ring.material.opacity=0;dark.emissive.setHex(0);pl.color.setHex(0xff3b1f);flash=0}};
+  reset(){if(T.theme)T.theme(DEF);ft=0;fl=0;tlo=0;lo=0;bm.visible=true;bt=-1;bmat.opacity=0;ring.material.opacity=0;dark.emissive.setHex(0);pl.color.setHex(0xff3b1f);flash=0}};
  /* Etkileşimli 3D bomba paneli */
  const panel=new THREE.Group();sc.add(panel);let pk=[],pkb=[],btn=null,md='',pgv=0,vp=0;
  const tex=(t,w,h,fg,bg,fs)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.fillStyle=fg;x.font='700 '+fs+'px "Barlow Condensed","Arial Narrow",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h/2);const tx=new THREE.CanvasTexture(c);tx.anisotropy=8;return tx};
  const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),col=(c,e)=>new THREE.MeshStandardMaterial({color:c,metalness:.05,roughness:.65,envMapIntensity:.5,emissive:e||0}),ghost=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
- const A=(geo,mat,x,y,z,u)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z||0);m.mod=md;m.pg=pgv;if(u){m.userData=u;pk.push(m)}m.castShadow=m.receiveShadow=mat!==ghost;panel.add(m);return m};
+ const A=(geo,mat,x,y,z,u)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z||0);m.mod=md;m.pg=pgv;if(u){m.userData=u;pk.push(m)}m.castShadow=m.receiveShadow=mat!==ghost;(lid&&md&&'wbksl'.includes(md)?lid:panel).add(m);return m};
  const pl2=(t,w,h,x,y,z)=>A(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}),x,y,z);
  const mt=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,512,512);
   for(let i=0;i<900;i++){x.strokeStyle='rgba('+(Math.random()<.5?'255,255,255':'0,0,0')+','+Math.random()*.25+')';x.lineWidth=Math.random()*1.5;x.beginPath();const a=Math.random()*512,b=Math.random()*512;x.moveTo(a,b);x.lineTo(a+Math.random()*60,b+Math.random()*4-2);x.stroke()}
@@ -426,19 +518,22 @@ function init3d(){
   for(let i=0;i<1500;i++){x.fillStyle='rgba(0,0,0,'+Math.random()*.1+')';x.fillRect(Math.random()*256,Math.random()*256,Math.random()*30+4,1)}
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);return t})();
  const pmat=new THREE.MeshStandardMaterial({color:0x142224,metalness:.55,roughness:.55,roughnessMap:gr,envMapIntensity:.7});
- let pc=[0,0,0,0],ft=0,fl=0,lamp=null,gears=[],dvy=0,uvOn=0;
- const caseGeo=(w,h,r)=>{const sh=new THREE.Shape(),x=-w/2,y=-h/2;sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);return new THREE.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:4,curveSegments:8})};
+ let pc=[0,0,0,0],ft=0,fl=0,lamp=null,gears=[],dvy=0,uvOn=0,lo=0,tlo=0,lid=null,cw=[],lr=-1,itFlag=0,it=0;
+ const caseGeo=(w,h,r,d)=>{const sh=new THREE.Shape(),x=-w/2,y=-h/2;sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);return new THREE.ExtrudeGeometry(sh,{depth:d||.3,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:4,curveSegments:8})};
  const hz=()=>{const c=document.createElement('canvas');c.width=256;c.height=16;const x=c.getContext('2d');x.fillStyle='#d9a441';x.fillRect(0,0,256,16);x.fillStyle='#15120e';for(let i=-16;i<272;i+=32){x.beginPath();x.moveTo(i,16);x.lineTo(i+16,16);x.lineTo(i+32,0);x.lineTo(i+16,0);x.fill()}return new THREE.CanvasTexture(c)};
- const tl=new THREE.MeshStandardMaterial({color:0x2a9d8f,emissive:0x1b6f66,roughness:.4}),dkb=col(0x0c1617);
- const zn=(x,y,w,h,t,dx,dy,lw)=>{A(B(w,h,.04),col(0x0f2123),x,y,.06);
+ const tl=new THREE.MeshStandardMaterial({color:0x2a9d8f,emissive:0x1b6f66,roughness:.4}),dkb=col(0x0c1617),bayM=col(0x0f2123);
+ const skin=k=>{const q=SK[k]||SK.tek;pmat.color.setHex(q.c);pmat.metalness=q.m;pmat.roughness=q.r;tl.color.setHex(q.ac);tl.emissive.setHex(q.ae);dkb.color.setHex(q.bar);bayM.color.setHex(q.bay)};
+ const zn=(x,y,w,h,t,dx,dy,lw)=>{A(B(w,h,.04),bayM,x,y,.06);
   A(B(w,.03,.03),tl,x,y+h/2,.09);A(B(w,.03,.03),tl,x,y-h/2,.09);A(B(.03,h,.03),tl,x-w/2,y,.09);A(B(.03,h,.03),tl,x+w/2,y,.09);
   if(t)pl2(tex(t,256,48,'#2a9d8f',null,30),lw,lw/5.4,x+dx,y+dy,.1)};
  const lcC=document.createElement('canvas');lcC.width=256;lcC.height=96;const lcX=lcC.getContext('2d'),lcT=new THREE.CanvasTexture(lcC);
- const lcd=(txt,low)=>{lcX.fillStyle='#120a06';lcX.fillRect(0,0,256,96);lcX.fillStyle=low?'#ff2a1a':'#ff7a2c';lcX.font='700 74px "JetBrains Mono",monospace';lcX.textAlign='center';lcX.textBaseline='middle';lcX.fillText(txt,128,52);lcT.needsUpdate=true};
+ const lcd=(txt,low)=>{lcX.fillStyle='#120a06';lcX.fillRect(0,0,256,96);lcX.fillStyle=low?(Date.now()%1000<600?'#ff2a1a':'#7a1a10'):'#ff7a2c';lcX.font='700 74px "JetBrains Mono",monospace';lcX.textAlign='center';lcX.textBaseline='middle';lcX.fillText(txt,128,52);lcT.needsUpdate=true};
  const gear=(n,r)=>{const sh=new THREE.Shape(),m=n*2;for(let i=0;i<m;i++){const a=i/m*Math.PI*2,rr=i%2?r:r*1.18;sh[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr)}sh.closePath();return new THREE.ExtrudeGeometry(sh,{depth:.15,bevelEnabled:false})};
  const build=()=>{
-  while(panel.children.length)panel.remove(panel.children[0]);pk=[];pkb=[];lamp=null;btn=null;md='';gears=[];pgv=0;
+  while(panel.children.length)panel.remove(panel.children[0]);pk=[];pkb=[];lamp=null;btn=null;md='';gears=[];pgv=0;cw=[];lid=new THREE.Group();panel.add(lid);{const lp=new THREE.Mesh(caseGeo(6.1,4.5,.28,.04),pmat);lp.position.set(0,-.22,-.06);lp.castShadow=lp.receiveShadow=true;lid.add(lp)}
   if(!$('stage')||!S)return;
+  skin(PR.skin);
+  if(S.round!=lr){lr=S.round;itFlag=1;ft=0;fl=0;tlo=0;lo=0}
   A(caseGeo(6.6,5.2,.35),pmat,0,0,-.3);pl2(hz(),6,.16,0,-2.5,.09);
   A(B(6.4,.035,.03),tl,0,2.6,.09);A(B(.035,5,.03),tl,-3.22,0,.09);A(B(.035,5,.03),tl,3.22,0,.09);
   A(B(6.1,.5,.04),dkb,0,2.28,.06);
@@ -449,7 +544,7 @@ function init3d(){
   const AB=(geo,mat,x,y,z,u)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z||0);m.mod=md;m.castShadow=m.receiveShadow=true;if(u){m.userData=u;pkb.push(m)}bk.add(m);return m};
   const pb=(t,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));m.position.set(x,y,z||.17);m.mod=md;bk.add(m)};
   const bx=(w,h)=>B(w,h,.15),dk=col(0x15120e),lbl=(x,y,w,h,t,c,f)=>pb(tex(t,128,64,c||'#e9e2cc',null,f||40),w,h,x,y);
-  const znb=(x,y,w,h,t,dx,dy,lw)=>{AB(bx(w,h),col(0x0f2123),x,y,.06);AB(B(w,.03,.03),tl,x,y+h/2,.09);AB(B(w,.03,.03),tl,x,y-h/2,.09);AB(B(.03,h,.03),tl,x-w/2,y,.09);AB(B(.03,h,.03),tl,x+w/2,y,.09);if(t)pb(tex(t,256,48,'#2a9d8f',null,30),lw,lw/5.4,x+dx,y+dy,.17)};
+  const znb=(x,y,w,h,t,dx,dy,lw)=>{AB(bx(w,h),bayM,x,y,.06);AB(B(w,.03,.03),tl,x,y+h/2,.09);AB(B(w,.03,.03),tl,x,y-h/2,.09);AB(B(.03,h,.03),tl,x-w/2,y,.09);AB(B(.03,h,.03),tl,x+w/2,y,.09);if(t)pb(tex(t,256,48,'#2a9d8f',null,30),lw,lw/5.4,x+dx,y+dy,.17)};
   znb(-1.5,2,3,.8,'SERİ NO',-.9,.31,.9);pb(tex(S.ser,256,64,'#ece8d8','#15120e',46),2.3,.52,-1.5,1.9,.17);
   znb(2.05,2,2,.8,'GÖSTERGE',-.5,.31,.9);
   AB(new THREE.CylinderGeometry(.27,.27,.08,24).rotateX(Math.PI/2),col(0xb08a3a),1.5,1.9,.14);
@@ -470,10 +565,10 @@ function init3d(){
   md='w';zn(-1.6,.5,3.1,2.3,'KABLOLAR',-.7,.98,1.2);
   S.w.forEach((c,i)=>{const y=1.2-i*.45,m=col(COL[c]),cy=(l,r)=>{const g=new THREE.CylinderGeometry(r||.11,r||.11,l,12);g.rotateZ(Math.PI/2);return g};
    [-2.95,-.25].forEach(x=>A(B(.16,.3,.14),tl,x,y,.1));pl2(tex(String(i+1),64,64,'#2a9d8f',null,44),.2,.2,-2.6,y+.2,.1);
-   if(S.cut[i]){A(cy(1),m,-2.4,y-.05,.1);A(cy(1),m,-.8,y+.05,.1)}
+   if(S.cut[i]){cw.push({a:A(cy(1),m,-2.4,y-.05,.1),b:A(cy(1),m,-.8,y+.05,.1),y,t0:pc[i]?-9:-1})}
    else{A(cy(2.6,S.tk[i]?.17:.11),S.tk[i]?new THREE.MeshStandardMaterial({color:COL[c],metalness:.85,roughness:.25}):m,-1.6,y,.1).castShadow=false;A(B(2.6,.12,.01),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.4,depthWrite:false}),-1.5,y-.11,.075);A(cy(2.5,.025),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.28,depthWrite:false}),-1.6,y+.06,.2);A(B(2.6,.4,.2),ghost,-1.6,y,.1,{t:'w',i});if(uvOn&&i==S.uv)A(B(.5,.16,.05),col(0xb050ff,0x8020ff),-1.6,y,.2)}});
   md='b';zn(1.6,1.12,1.9,1.75,'DÜĞME',-.45,-.76,1);const G=new THREE.Group(),g=new THREE.CylinderGeometry(.6,.6,.35,32);g.rotateX(Math.PI/2);
-  G.mod=md;G.position.set(1.6,1.12,.2);panel.add(G);
+  G.mod=md;G.position.set(1.6,1.12,.2);lid.add(G);
   A(new THREE.CylinderGeometry(.75,.75,.1,32).rotateX(Math.PI/2),col(0x15120e),1.6,1.12,.05);
   const bb=new THREE.Mesh(g,col(COL[S.btn.c]));bb.userData={t:'b'};bb.mod=md;pk.push(bb);G.add(bb);
   const lb=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex(S.btn.l,128,128,'#1d1d16',null,34),transparent:true}));lb.position.z=.19;G.add(lb);btn=G;
@@ -498,16 +593,28 @@ function init3d(){
   S.gr.tt.forEach((n,i)=>{const x=1+(i%2)*1.5,y=1-(i>>1)*1.7,done=S.gr.n>0&&grSol(S.gr.tt,+S.ser.slice(-1),S.R.gr).slice(0,S.gr.n).includes(i);
    gears.push(A(gear(n,.15+n*.025),col(done?0x7bc47f:0xb08a3a,done?0x2a7a30:0),x,y,.1,{t:'gr',i}));pl2(tex(String(n),64,64,'#1d1d16',null,34),.45,.45,x,y,.32)});
   md='';pgv=0;
-  const hid=(o,f)=>o.mod&&(!S.mods.includes(o.mod)||(f&&(o.pg||0)!=vp));
-  panel.children.forEach(o=>{if(hid(o,1))o.visible=false});bk.children.forEach(o=>{if(hid(o))o.visible=false});pk=pk.filter(o=>!hid(o,1));pkb=pkb.filter(o=>!hid(o));
-  S.cut.forEach((c,i)=>{if(c&&!pc[i]){panel.updateMatrixWorld();cs.burst(panel.localToWorld(new THREE.Vector3(-1.6,1.2-i*.45,.3)))}});pc=S.cut.slice()};
+  const hid=o=>o.mod&&!S.mods.includes(o.mod);
+  [...panel.children,...lid.children,...bk.children].forEach(o=>{if(hid(o))o.visible=false});pk=pk.filter(o=>!hid(o));pkb=pkb.filter(o=>!hid(o));
+  S.cut.forEach((c,i)=>{if(c&&!pc[i]){panel.updateMatrixWorld();cs.burst(panel.localToWorld(new THREE.Vector3(-1.6,1.2-i*.45,.8)))}});pc=S.cut.slice()};
  const rc=new THREE.Raycaster(),mv=new THREE.Vector2();
- const hit=e=>{mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);rc.setFromCamera(mv,cam);const h=rc.intersectObjects(ft>1?pkb:pk)[0];return h&&h.object.userData};
+ let dragging=0,ys=0,ls=0,ax='',dragT=0;
+ const canLid=()=>!!S&&/[pg]/.test(S.mods);
+ const drag=(dx,dy)=>{if(!dragging){dragging=1;ys=ft;ls=tlo;ax=Math.abs(dx)>=Math.abs(dy)?'x':'y'}dragT=performance.now();
+  if(ax=='x')ft=Math.max(-.3,Math.min(Math.PI+.3,ys+dx*.012));else if(canLid()&&Math.cos(fl)>0)tlo=Math.max(0,Math.min(1,ls-dy/160))};
+ const release=(vx,vy)=>{const a=ft,b=tlo;if(ax=='x'){const q=ft+vx*.05;ft=q>Math.PI/2?Math.PI:0}else tlo=canLid()&&(tlo-vy/260)>.5?1:0;dragging=0;ax='';if(a!=ft||b!=tlo)snd(260,.18,'sawtooth',.03,110)};
+ const hit=e=>{if(dragging||Math.abs(Math.cos(fl))<.35||!panel.visible)return;mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);rc.setFromCamera(mv,cam);
+  const list=Math.cos(fl)<0?pkb:pk.filter(o=>(o.pg||0)==(lo>.5?1:0));const h=rc.intersectObjects(list)[0];return h&&h.object.userData};
  const press=on=>{if(btn)btn.position.z=on?.08:.2};
  const lay=t=>{const st=$('stage');panel.visible=!!(st&&S&&S.res!='boom');g.visible=!S;if(!panel.visible)return;
+  if(itFlag){it=t;itFlag=0}if(dragging&&performance.now()-dragT>900)release(0,0);
   const R=st.getBoundingClientRect(),d=cam.position.z-2.2,u=2*d*Math.tan(.3927)/innerHeight,k=Math.min(R.width/6.6,R.height/5.2)*u;
-  panel.position.set((R.left+R.width/2-innerWidth/2)*u,-(R.top+R.height/2-innerHeight/2)*u,2.2);panel.scale.setScalar(k);fl+=(ft-fl)*.15;panel.rotation.set(-.1+Math.sin(t*.6)*.008,fl+Math.sin(t*.5)*.02,0)};
- Object.assign(T,{build,hit,press,flip(){ft=ft?0:Math.PI},theme(h){sc.background.setHex(0x0b1516);sc.fog.color.setHex(0x0b1516);dl.color.setHex(0xffffff);dust.material.color.setHex(0x7fb8b0);dvy=.03;sc.fog.density=.03;setScene(h.sc)},page(){vp^=1;build()},uv(){uvOn^=1;build()},clock:lcd});
+  fl+=(ft-fl)*.16;lo+=(tlo-lo)*.14;const ip=Math.max(0,1-(t-it)/.9),ez=ip*ip;
+  panel.position.set((R.left+R.width/2-innerWidth/2)*u,-(R.top+R.height/2-innerHeight/2)*u+ez*1.1,2.2);panel.scale.setScalar(k);
+  panel.rotation.set(-.1+Math.sin(t*.6)*.008+ez*.6,fl+Math.sin(t*.5)*.02,0);
+  if(lid){lid.position.set(0,5.4*lo,.5);lid.rotation.x=-.1*lo}
+  cw.forEach(c=>{if(c.t0==-1)c.t0=t;const q=c.t0==-9?1:Math.min(1,(t-c.t0)/.45),e=1-Math.pow(1-q,3);c.a.position.x=-2.4-.3*e;c.a.rotation.z=.3*e;c.a.position.y=c.y-.05-.18*e*e;c.b.position.x=-.8+.3*e;c.b.rotation.z=-.3*e;c.b.position.y=c.y+.05-.18*e*e})};
+ addEventListener('keydown',e=>{if(!S||!$('stage'))return;if(e.key=='ArrowLeft'||e.key=='ArrowRight')ft=ft?0:Math.PI;else if(e.key=='ArrowUp')tlo=canLid()?1:0;else if(e.key=='ArrowDown')tlo=0});
+ Object.assign(T,{build,hit,press,drag,release,canLid,again(){itFlag=1;ft=0;tlo=0},state(){return{ft,tlo,lo,fl}},theme(h){sc.background.setHex(0x0b1516);sc.fog.color.setHex(0x0b1516);dl.color.setHex(0xffffff);dust.material.color.setHex(0x7fb8b0);dvy=.03;sc.fog.density=.03;setScene(h.sc)},uv(){uvOn^=1;build()},clock:lcd});
  const dec=new THREE.Group();sc.add(dec);let lm=[],anim=[];
  const D=(g,c,x,y,z,e)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.8,emissive:e||0}));m.position.set(x,y,z);dec.add(m);return m},Cy=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,12),Bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
  const DB={sea:()=>{D(Bx(40,.1,20),0x14506a,0,-3.2,-8);D(Bx(16,.14,3.2),0x5a4632,0,-2.35,-3.5);
@@ -580,10 +687,21 @@ function init3d(){
   comp?comp.render():r.render(sc,cam)})()}
 const swSol=(l,d,R)=>l.map((_,i)=>l[(i+R.o)%4]^(d%2==R.p));
 const grSol=(tt,d,R)=>{let o=[0,1,2,3].sort((a,b)=>tt[a]-tt[b]);if(R.o)o.reverse();if(d%2==R.p)o.reverse();return o};
-function bomb(){return T?'<div id="stage" style="height:380px;touch-action:none"></div><button class="b" onclick="T.flip()">Bombayı çevir (ön / arka)</button>'+(/[pg]/.test(S.mods)?'<button class="b" onclick="T.page()">Alt kapak</button>':'')+'<p>Kabloya dokun: keser. Düğmeye bas: hızlı bırak ya da tut. Şalterlere ve tuşlara dokun. Arka yüzde de modüller var.</p>'+toolbar():'<div class="card">Bu cihaz WebGL desteklemiyor, bomba görüntülenemiyor.</div>'}
-function stage(){const st=$('stage');if(T)T.build();if(!st||!T)return;let t0=0;
- st.onpointerdown=e=>{const u=T.hit(e);if(!u)return;if(tool=='mm'&&u.t=='w'){$('ro').textContent='Kablo '+(u.i+1)+': '+S.wr[u.i]+' Ω';return}if(u.t=='b'){t0=Date.now();T.press(1);st.setPointerCapture(e.pointerId)}else if(u.t=='kd'){kh=1;act({t:'kd',v:1})}else act(u.t=='w'?{t:'w',i:u.i,pn:tool=='pn'}:u)};
- st.onpointerup=st.onpointercancel=()=>{if(!t0)return;const d=Date.now()-t0;t0=0;T.press(0);act({t:'b',v:d<500?'tap':Math.ceil(left()/1000)%10})}}
+function bomb(){if(!T)return '<div class="card">Bu cihaz WebGL desteklemiyor, bomba görüntülenemiyor.</div>';
+ const lidOk=/[pg]/.test(S.mods);
+ return '<div id="stage" style="height:380px;touch-action:none;position:relative"><span class="sw sl">‹ sürükle</span><span class="sw sr">sürükle ›</span>'+(lidOk?'<span class="sw su">▲ kapağı yukarı kaydır</span>':'')+'</div><p class="hint">Kasayı yana sürükleyerek çevir: arka yüzde seri no, pil ve gösterge lambası'+(/[df]/.test(S.mods)?', kadran ve fener':'')+' var.'+(lidOk?' Kapağı yukarı kaydırınca sarnıç boruları ve dişliler görünür.':'')+' Kabloya, düğmeye, şalterlere dokun.</p>'+toolbar()}
+function stage(){const st=$('stage');if(T)T.build();if(!st||!T)return;
+ let t0=0,pend=null,dr=null;
+ const go=u=>{if(tool=='mm'&&u.t=='w'){const lv=S.up?S.up.mm:1;for(let j=0;j<4;j++)if(lv>=3||j==u.i||(lv>=2&&Math.abs(j-u.i)<=1))MM.v[j]=S.wr[j];draw();return}act(u.t=='w'?{t:'w',i:u.i,pn:tool=='pn'}:u)};
+ st.onpointerdown=e=>{const u=T.hit(e);
+  if(u&&u.t=='b'){t0=Date.now();T.press(1);st.setPointerCapture(e.pointerId);return}
+  if(u&&u.t=='kd'){kh=1;act({t:'kd',v:1});return}
+  pend=u||null;dr={x:e.clientX,y:e.clientY,m:0,vx:0,vy:0,lx:e.clientX,ly:e.clientY};st.setPointerCapture(e.pointerId)};
+ st.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(!dr.m&&Math.hypot(dx,dy)>9){dr.m=1;pend=null}
+  if(dr.m){dr.vx=e.clientX-dr.lx;dr.vy=e.clientY-dr.ly;T.drag(dx,dy)}dr.lx=e.clientX;dr.ly=e.clientY};
+ st.onpointerup=st.onpointercancel=e=>{
+  if(t0){const d=Date.now()-t0;t0=0;T.press(0);act({t:'b',v:d<500?'tap':Math.ceil(left()/1000)%10});return}
+  if(dr&&dr.m)T.release(dr.vx,dr.vy);else if(pend)go(pend);pend=null;dr=null}}
 try{if(window.THREE)init3d()}catch(e){}
 lobby();{const h=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{4}$/.test(h))$('code').value=h}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(T&&S&&T.build)T.build()});
