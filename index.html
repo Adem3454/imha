@@ -523,6 +523,10 @@ function init3d(){
  const hz=()=>{const c=document.createElement('canvas');c.width=256;c.height=16;const x=c.getContext('2d');x.fillStyle='#d9a441';x.fillRect(0,0,256,16);x.fillStyle='#15120e';for(let i=-16;i<272;i+=32){x.beginPath();x.moveTo(i,16);x.lineTo(i+16,16);x.lineTo(i+32,0);x.lineTo(i+16,0);x.fill()}return new THREE.CanvasTexture(c)};
  const tl=new THREE.MeshStandardMaterial({color:0x2a9d8f,emissive:0x1b6f66,roughness:.4}),dkb=col(0x0c1617),bayM=col(0x0f2123);
  const skin=k=>{const q=SK[k]||SK.tek;pmat.color.setHex(q.c);pmat.metalness=q.m;pmat.roughness=q.r;tl.color.setHex(q.ac);tl.emissive.setHex(q.ae);dkb.color.setHex(q.bar);bayM.color.setHex(q.bay)};
+ const deco=k=>{const g1=col(0x8a8f86),br=col(0xd9a441),go=new THREE.MeshStandardMaterial({color:0xe8b84f,emissive:0x6a4a10,metalness:.9,roughness:.25});
+  if(k=='tel')[[-3.12,2.42],[3.12,2.42],[-3.12,-2.42],[3.12,-2.42]].forEach(([x,y])=>{A(B(.46,.46,.06),br,x,y,.15);A(B(.26,.26,.07),col(0x7a5418),x,y,.17)});
+  if(k=='saha'){A(B(1.9,.12,.16),g1,0,2.86,.1);[-.85,.85].forEach(x=>A(B(.14,.32,.16),g1,x,2.7,.1));[-1.9,1.9].forEach(x=>A(B(.5,.28,.14),g1,x,-2.66,.12))}
+  if(k=='altin'){A(B(6.5,.07,.1),go,0,2.6,.14);A(B(6.5,.07,.1),go,0,-2.6,.14);A(B(.07,5.2,.1),go,-3.27,0,.14);A(B(.07,5.2,.1),go,3.27,0,.14);[[-3.1,2.4],[3.1,2.4],[-3.1,-2.4],[3.1,-2.4]].forEach(([x,y])=>A(new THREE.SphereGeometry(.17,16,12),go,x,y,.16))}};
  const zn=(x,y,w,h,t,dx,dy,lw)=>{A(B(w,h,.04),bayM,x,y,.06);
   A(B(w,.03,.03),tl,x,y+h/2,.09);A(B(w,.03,.03),tl,x,y-h/2,.09);A(B(.03,h,.03),tl,x-w/2,y,.09);A(B(.03,h,.03),tl,x+w/2,y,.09);
   if(t)pl2(tex(t,256,48,'#2a9d8f',null,30),lw,lw/5.4,x+dx,y+dy,.1)};
@@ -561,8 +565,9 @@ function init3d(){
   ['r','b','y'].forEach((c,i)=>AB(bx(.75,.75),col(COL[c]),.6+i,-1.55,.08,{t:'f',i}));md='';
   [[-3.1,2.4],[3.1,2.4],[-3.1,-2.4],[3.1,-2.4]].forEach(([x,y],i)=>{A(new THREE.CylinderGeometry(.13,.13,.06,20).rotateX(Math.PI/2),col(0xb08a3a),x,y,.11);A(B(.2,.03,.02),col(0x15120e),x,y,.145).rotation.z=i*.7+.3});
   [[0xd63c3c,0],[0x2a9d8f,.1],[0xd9a441,.2]].forEach(([c,o])=>A(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(2.95+o*.5,2.55,.12),new THREE.Vector3(3.05+o*.4,2.1,.18),new THREE.Vector3(3.14+o*.2,1.2,.16),new THREE.Vector3(3.15+o*.1,.4,.12)]),24,.045,8),col(c),0,0,0));
+  deco(PR.skin);
   
-  md='w';zn(-1.6,.5,3.1,2.3,'KABLOLAR',-.7,.98,1.2);
+  md='w';zn(-1.6,.5,3.1,2.3,'KABLOLAR',-.7,.98,1.2);if(PR.skin=='tel')A(B(2.95,2,.02),col(0xe9e2cc),-1.6,.4,.085);
   S.w.forEach((c,i)=>{const y=1.2-i*.45,m=col(COL[c]),cy=(l,r)=>{const g=new THREE.CylinderGeometry(r||.11,r||.11,l,12);g.rotateZ(Math.PI/2);return g};
    [-2.95,-.25].forEach(x=>A(B(.16,.3,.14),tl,x,y,.1));pl2(tex(String(i+1),64,64,'#2a9d8f',null,44),.2,.2,-2.6,y+.2,.1);
    if(S.cut[i]){cw.push({a:A(cy(1),m,-2.4,y-.05,.1),b:A(cy(1),m,-.8,y+.05,.1),y,t0:pc[i]?-9:-1})}
@@ -600,8 +605,8 @@ function init3d(){
  let dragging=0,ys=0,ls=0,ax='',dragT=0;
  const canLid=()=>!!S&&/[pg]/.test(S.mods);
  const drag=(dx,dy)=>{if(!dragging){dragging=1;ys=ft;ls=tlo;ax=Math.abs(dx)>=Math.abs(dy)?'x':'y'}dragT=performance.now();
-  if(ax=='x')ft=Math.max(-.3,Math.min(Math.PI+.3,ys+dx*.012));else if(canLid()&&Math.cos(fl)>0)tlo=Math.max(0,Math.min(1,ls-dy/160))};
- const release=(vx,vy)=>{const a=ft,b=tlo;if(ax=='x'){const q=ft+vx*.05;ft=q>Math.PI/2?Math.PI:0}else tlo=canLid()&&(tlo-vy/260)>.5?1:0;dragging=0;ax='';if(a!=ft||b!=tlo)snd(260,.18,'sawtooth',.03,110)};
+  if(ax=='x')ft=ys+dx*.03;else if(canLid()&&Math.cos(fl)>0)tlo=Math.max(0,Math.min(1,ls-dy/90))};
+ const release=(vx,vy)=>{const a=ft,b=tlo;if(ax=='x'){const m=ft-ys;ft=Math.abs(m)>.45?ys+(m>0?Math.PI:-Math.PI):ys;const k=Math.floor((ft+.01)/(2*Math.PI));if(k){ft-=k*2*Math.PI;fl-=k*2*Math.PI}}else if(ax=='y'){const m=tlo-ls;tlo=canLid()?(Math.abs(m)>.3?(ls>.5?0:1):(ls>.5?1:0)):0}dragging=0;ax='';if(a!=ft||b!=tlo)snd(260,.18,'sawtooth',.03,110)};
  const hit=e=>{if(dragging||Math.abs(Math.cos(fl))<.35||!panel.visible)return;mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);rc.setFromCamera(mv,cam);
   const list=Math.cos(fl)<0?pkb:pk.filter(o=>(o.pg||0)==(lo>.5?1:0));const h=rc.intersectObjects(list)[0];return h&&h.object.userData};
  const press=on=>{if(btn)btn.position.z=on?.08:.2};
@@ -614,7 +619,7 @@ function init3d(){
   if(lid){lid.position.set(0,5.4*lo,.5);lid.rotation.x=-.1*lo}
   cw.forEach(c=>{if(c.t0==-1)c.t0=t;const q=c.t0==-9?1:Math.min(1,(t-c.t0)/.45),e=1-Math.pow(1-q,3);c.a.position.x=-2.4-.3*e;c.a.rotation.z=.3*e;c.a.position.y=c.y-.05-.18*e*e;c.b.position.x=-.8+.3*e;c.b.rotation.z=-.3*e;c.b.position.y=c.y+.05-.18*e*e})};
  addEventListener('keydown',e=>{if(!S||!$('stage'))return;if(e.key=='ArrowLeft'||e.key=='ArrowRight')ft=ft?0:Math.PI;else if(e.key=='ArrowUp')tlo=canLid()?1:0;else if(e.key=='ArrowDown')tlo=0});
- Object.assign(T,{build,hit,press,drag,release,canLid,again(){itFlag=1;ft=0;tlo=0},state(){return{ft,tlo,lo,fl}},theme(h){sc.background.setHex(0x0b1516);sc.fog.color.setHex(0x0b1516);dl.color.setHex(0xffffff);dust.material.color.setHex(0x7fb8b0);dvy=.03;sc.fog.density=.03;setScene(h.sc)},uv(){uvOn^=1;build()},clock:lcd});
+ Object.assign(T,{build,hit,press,drag,release,canLid,again(){itFlag=1;ft=0;tlo=0},flipTo(){ft=ft>1.5?0:Math.PI;snd(260,.18,'sawtooth',.03,110)},lidTo(){tlo=canLid()?(tlo>.5?0:1):0;snd(260,.18,'sawtooth',.03,110)},state(){return{ft,tlo,lo,fl}},theme(h){sc.background.setHex(0x0b1516);sc.fog.color.setHex(0x0b1516);dl.color.setHex(0xffffff);dust.material.color.setHex(0x7fb8b0);dvy=.03;sc.fog.density=.03;setScene(h.sc)},uv(){uvOn^=1;build()},clock:lcd});
  const dec=new THREE.Group();sc.add(dec);let lm=[],anim=[];
  const D=(g,c,x,y,z,e)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.8,emissive:e||0}));m.position.set(x,y,z);dec.add(m);return m},Cy=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,12),Bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
  const DB={sea:()=>{D(Bx(40,.1,20),0x14506a,0,-3.2,-8);D(Bx(16,.14,3.2),0x5a4632,0,-2.35,-3.5);
@@ -689,9 +694,12 @@ const swSol=(l,d,R)=>l.map((_,i)=>l[(i+R.o)%4]^(d%2==R.p));
 const grSol=(tt,d,R)=>{let o=[0,1,2,3].sort((a,b)=>tt[a]-tt[b]);if(R.o)o.reverse();if(d%2==R.p)o.reverse();return o};
 function bomb(){if(!T)return '<div class="card">Bu cihaz WebGL desteklemiyor, bomba görüntülenemiyor.</div>';
  const lidOk=/[pg]/.test(S.mods);
- return '<div id="stage" style="height:380px;touch-action:none;position:relative"><span class="sw sl">‹ sürükle</span><span class="sw sr">sürükle ›</span>'+(lidOk?'<span class="sw su">▲ kapağı yukarı kaydır</span>':'')+'</div><p class="hint">Kasayı yana sürükleyerek çevir: arka yüzde seri no, pil ve gösterge lambası'+(/[df]/.test(S.mods)?', kadran ve fener':'')+' var.'+(lidOk?' Kapağı yukarı kaydırınca sarnıç boruları ve dişliler görünür.':'')+' Kabloya, düğmeye, şalterlere dokun.</p>'+toolbar()}
+ return '<div id="stage" style="height:380px;touch-action:none;position:relative"><span class="sw sl">‹ sürükle</span><span class="sw sr">sürükle ›</span>'+(lidOk?'<span class="sw su">▲ kapağı yukarı kaydır</span>':'')+'</div><p class="hint">Kasayı yana sürükleyerek ya da touchpad üzerinde iki parmakla kaydırarak çevir: arka yüzde seri no, pil ve gösterge lambası'+(/[df]/.test(S.mods)?', kadran ve fener':'')+' var.'+(lidOk?' Kapağı yukarı kaydırınca sarnıç boruları ve dişliler görünür.':'')+' Kabloya, düğmeye, şalterlere dokun.</p>'+toolbar()}
 function stage(){const st=$('stage');if(T)T.build();if(!st||!T)return;
- let t0=0,pend=null,dr=null;
+ let t0=0,pend=null,dr=null,wacc=0,wt=0;
+ st.addEventListener('wheel',e=>{const hz=Math.abs(e.deltaX)>=Math.abs(e.deltaY);
+  if(hz){e.preventDefault();wacc+=e.deltaX;if(Math.abs(wacc)>40&&performance.now()-wt>450){wacc=0;wt=performance.now();T.flipTo()}}
+  else if(T.canLid()){e.preventDefault();wacc+=e.deltaY;if(Math.abs(wacc)>40&&performance.now()-wt>450){wacc=0;wt=performance.now();T.lidTo()}}else wacc=0},{passive:false});
  const go=u=>{if(tool=='mm'&&u.t=='w'){const lv=S.up?S.up.mm:1;for(let j=0;j<4;j++)if(lv>=3||j==u.i||(lv>=2&&Math.abs(j-u.i)<=1))MM.v[j]=S.wr[j];draw();return}act(u.t=='w'?{t:'w',i:u.i,pn:tool=='pn'}:u)};
  st.onpointerdown=e=>{const u=T.hit(e);
   if(u&&u.t=='b'){t0=Date.now();T.press(1);st.setPointerCapture(e.pointerId);return}
